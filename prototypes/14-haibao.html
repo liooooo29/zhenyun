@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>斟韵 · 原型 14 诗展海报</title>
+<style>
+  :root{
+    --paper:#F4F0E6;
+    --ink:#1C1A16;
+    --ink-2:#7C7466;
+    --red:#A6311F;        /* 一号朱砂：主视觉唯一色 */
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--paper);color:var(--ink);font-family:"Noto Serif SC","Songti SC","STSong",serif;min-height:100vh}
+  .wrap{max-width:920px;margin:0 auto;padding:30px 34px 90px}
+
+  .back{display:inline-block;margin-bottom:26px;font-size:12px;color:var(--ink-2);letter-spacing:.26em;text-decoration:none;border-bottom:1px solid transparent}
+  .back:hover{color:var(--red);border-bottom-color:var(--red)}
+
+  .meta{display:flex;justify-content:space-between;font-size:11px;color:var(--ink-2);letter-spacing:.32em;padding:12px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink)}
+
+  /* 主视觉：超大诗题 */
+  .hero{text-align:center;margin:44px 0 8px}
+  .hero .big{font-size:104px;font-weight:600;letter-spacing:.26em;line-height:1.12;white-space:nowrap}
+  .hero .kicker{font-size:13px;color:var(--ink-2);letter-spacing:.5em;margin-bottom:18px}
+  .hero .sub{font-size:12px;color:var(--ink-2);letter-spacing:.4em;margin-top:14px}
+
+  .lines{max-width:540px;margin:34px auto 0}
+  .line{display:flex;justify-content:center;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--ink);position:relative;cursor:pointer}
+  .line:hover{background:rgba(166,49,31,.05)}
+  .no{position:absolute;left:0;font-size:30px;font-weight:600;color:transparent;-webkit-text-stroke:1.5px var(--ink-2);opacity:.5;user-select:none}
+  .chars{font-size:31px;letter-spacing:.38em;line-height:1.6}
+  .rhyme{display:inline-block;width:8px;height:8px;background:var(--red);margin-left:.45em;vertical-align:.08em}
+  .bad{color:var(--red);text-decoration:underline wavy var(--red) 2px;text-underline-offset:.26em}
+  .cursor{display:inline-block;width:2px;height:1.15em;background:var(--ink);vertical-align:-.14em;animation:blink 1.1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  /* 改稿条：海报背面批注感 */
+  .suggest{display:none;margin:2px 0 20px;padding:13px 0 11px;border-bottom:1px solid var(--ink);font-size:19px;letter-spacing:.2em}
+  .suggest.show{display:block}
+  .suggest .c{cursor:pointer;padding-right:26px}
+  .suggest .c:hover{color:var(--red)}
+  .suggest .tag{font-size:11px;color:var(--ink-2);letter-spacing:.1em;margin-left:8px}
+
+  /* 底部操作条 + 一号印章 */
+  .tail{display:flex;align-items:center;gap:16px;margin-top:44px;border-top:1px solid var(--ink);padding-top:16px}
+  .chip{font-size:12.5px;letter-spacing:.18em;padding:7px 16px;border:1px solid var(--ink-2);background:transparent;color:var(--ink-2);cursor:pointer;font-family:inherit}
+  .chip.on{color:#F4F0E6;background:var(--ink);border-color:var(--ink)}
+  .chip:hover{border-color:var(--ink)}
+  .ref{font-size:12px;color:var(--ink-2);letter-spacing:.08em;margin-left:auto}
+  .ref b{color:var(--ink);font-weight:600}
+  button.gen{font-family:inherit;font-size:13px;letter-spacing:.26em;padding:9px 26px;background:var(--ink);color:#F4F0E6;border:none;cursor:pointer}
+  button.gen:hover{background:var(--red)}
+
+  .check{margin-top:38px;font-size:11.5px;color:var(--ink-2);letter-spacing:.3em;display:flex;gap:34px;flex-wrap:wrap;border-bottom:1px solid var(--ink);padding-bottom:18px}
+  .check b{color:var(--ink)}
+  .check .warn{color:var(--red)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <a class="back" href="index.html">← 返回原型目录</a>
+
+  <div class="meta"><span>斟韵 诗展 · 第七回</span><span>主题：秋 雨</span><span>2026 · 尤韵部</span></div>
+
+  <div class="hero">
+    <div class="kicker">秋 雨 一 首</div>
+    <div class="big">秋 雨</div>
+    <div class="sub">七言绝句 · 平水韵 · 下平十一尤</div>
+  </div>
+
+  <div class="lines">
+    <div class="line" onclick="togglePanel('s2')">
+      <span class="no">〇一</span>
+      <span class="chars">暮雨敲窗入客舟<span class="rhyme"></span></span>
+    </div>
+    <div class="line" onclick="togglePanel('s2')">
+      <span class="no">〇二</span>
+      <span class="chars" id="l2">孤灯照壁<span class="cursor"></span></span>
+    </div>
+    <div class="suggest show" id="s2">
+      <span class="c" onclick="pick('l2','影悠悠')">影悠悠</span>
+      <span class="c" onclick="pick('l2','岁华流')">岁华流</span>
+      <span class="c" onclick="pick('l2','梦难收')">梦难收</span>
+      <span class="tag">续句 · 均合尤韵</span>
+    </div>
+    <div class="line">
+      <span class="no">〇三</span>
+      <span class="chars">秋心已共梧桐老</span>
+    </div>
+    <div class="line" onclick="togglePanel('s4')">
+      <span class="no">〇四</span>
+      <span class="chars">一夜西风万木<b class="bad" id="bad">寒</b></span>
+    </div>
+    <div class="suggest" id="s4">
+      <span class="c" onclick="pick('bad','愁')">愁</span>
+      <span class="c" onclick="pick('bad','洲')">洲</span>
+      <span class="c" onclick="pick('bad','流')">流</span>
+      <span class="tag">合韵字 · 十四寒 → 尤</span>
+    </div>
+  </div>
+
+  <div class="check">
+    <span>韵脚：<b>1 舟 · 2 悠 · 4 愁</b></span>
+    <span>平水韵 <b>下平十一尤</b></span>
+    <span class="warn">「寒」出韵（寒属上平十四寒）</span>
+    <span>格律：首句入韵 · 仄起平收</span>
+  </div>
+
+  <div class="tail">
+    <button class="chip on" onclick="pickStyle(this)">李白 · 豪放</button>
+    <button class="chip" onclick="pickStyle(this)">杜甫 · 沉郁</button>
+    <button class="chip" onclick="pickStyle(this)">王维 · 空灵</button>
+    <span class="ref" id="ref">参考：<b>《山居秋暝》</b> · 王维</span>
+    <button class="gen" onclick="genPoem()">生成整首草稿</button>
+  </div>
+</div>
+
+<script>
+  function togglePanel(id){
+    document.querySelectorAll('.suggest').forEach(p=>p.classList.remove('show'));
+    document.getElementById(id).classList.add('show');
+  }
+  function pick(id,word){
+    if(id==='bad'){
+      const b=document.getElementById('bad');
+      b.outerHTML='<b>'+word+'</b>';
+    } else {
+      document.getElementById(id).innerHTML=word+'<span class="rhyme"></span>';
+    }
+    document.querySelectorAll('.suggest').forEach(p=>p.classList.remove('show'));
+  }
+  function genPoem(){
+    const ls=document.querySelectorAll('.line');
+    ls.forEach((l,i)=>{ l.style.opacity=0; l.style.transition='opacity .5s '+(i*.45)+'s'; setTimeout(()=>l.style.opacity=1,50); });
+  }
+  const REFS={
+    '李白 · 豪放':['《将进酒》','李白'],
+    '杜甫 · 沉郁':['《登高》','杜甫'],
+    '王维 · 空灵':['《山居秋暝》','王维']
+  };
+  function pickStyle(btn){
+    document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+    btn.classList.add('on');
+    const r=REFS[btn.textContent.trim()];
+    if(r) document.getElementById('ref').innerHTML='参考：<b>'+r[0]+'</b> · '+r[1];
+  }
+</script>
+</body>
+</html>

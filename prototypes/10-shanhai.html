@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>斟韵 · 原型 10 山海青绿</title>
+<style>
+  :root{
+    --paper:#F2EDDC;      /* 绢帛底 */
+    --ink:#1F2725;
+    --ink-2:#6E7A75;
+    --teal:#21494B;       /* 青绿：主色 */
+    --teal-2:#3A6E60;
+    --gold:#C9A55C;       /* 金：韵点/题签 */
+    --bad:#A0442A;        /* 出韵：土红 */
+    --line:#DED5BC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--paper);color:var(--ink);font-family:"Noto Serif SC","Songti SC","STSong",serif;min-height:100vh}
+  .wrap{max-width:880px;margin:0 auto;padding:40px 28px 90px}
+
+  .back{display:inline-block;margin-bottom:26px;font-size:12.5px;color:var(--ink-2);letter-spacing:.22em;text-decoration:none;border-bottom:1px solid transparent}
+  .back:hover{color:var(--teal);border-bottom-color:var(--teal)}
+
+  header{display:flex;align-items:baseline;gap:22px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+  .brand{font-size:23px;letter-spacing:.34em}
+  /* 山形一笔 */
+  header::before{content:"";width:46px;height:14px;flex:none;border-bottom:2px solid var(--teal);
+    border-left:2px solid var(--teal);border-right:2px solid var(--teal);border-radius:50% 50% 0 0;opacity:.5}
+  .brand small{font-size:11px;color:var(--ink-2);letter-spacing:.26em;margin-left:12px}
+  .mode{margin-left:auto;display:flex;gap:14px;font-size:14px}
+  .mode a{color:var(--ink-2);text-decoration:none;letter-spacing:.14em;padding-bottom:3px;border-bottom:1px solid transparent}
+  .mode a.on{color:var(--teal);border-bottom-color:var(--teal)}
+  .mode a:hover{color:var(--teal)}
+
+  .ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:26px 0 30px}
+  .chip{font-size:13px;letter-spacing:.1em;padding:6px 15px;border:1px solid var(--teal);border-radius:2px;background:transparent;color:var(--teal);cursor:pointer;font-family:inherit}
+  .chip.on{color:#F2EDDC;background:var(--teal)}
+  .chip:hover{background:rgba(33,73,75,.08)}
+  .ref{margin-left:auto;font-size:13px;color:var(--ink-2)}
+  .ref b{color:var(--teal);font-weight:600}
+  button.gen{margin-left:14px;font-family:inherit;font-size:14px;letter-spacing:.2em;padding:9px 24px;background:var(--teal);color:#F2EDDC;border:none;cursor:pointer;box-shadow:2px 3px 0 rgba(33,73,75,.3)}
+  button.gen:hover{background:var(--teal-2)}
+
+  .poem-title{font-size:19px;letter-spacing:.44em;margin:0 0 8px}
+  .poem-title span{font-size:12px;color:var(--ink-2);letter-spacing:.16em;margin-left:16px}
+  .poem-title b{color:var(--teal);font-weight:600}
+
+  .line{display:flex;align-items:baseline;gap:18px;padding:12px 6px;cursor:pointer;transition:background .16s}
+  .line:hover{background:rgba(33,73,75,.05)}
+  .no{font-size:11.5px;color:var(--gold);letter-spacing:.24em;width:24px;flex:none}
+  .chars{font-size:27px;letter-spacing:.5em;line-height:1.9}
+  .rhyme{display:inline-block;width:6px;height:6px;background:var(--gold);margin-left:.5em;vertical-align:.1em}
+  .bad{color:var(--bad);text-decoration:underline wavy var(--bad) 1.5px;text-underline-offset:.26em}
+  .cursor{display:inline-block;width:2px;height:1.15em;background:var(--teal);vertical-align:-.14em;animation:blink 1.1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  .suggest{display:none;margin:4px 0 18px 46px;background:rgba(255,255,255,.6);border:1px solid var(--line);border-left:3px solid var(--gold);padding:14px 20px;font-size:21px;letter-spacing:.18em}
+  .suggest.show{display:block}
+  .suggest .c{cursor:pointer;padding-right:24px}
+  .suggest .c:hover{color:var(--teal)}
+  .suggest .ok{color:var(--gold)}
+  .suggest .tag{font-size:10.5px;color:var(--ink-2);letter-spacing:.05em;margin-left:6px}
+
+  .check{margin-top:46px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-2);letter-spacing:.14em;display:flex;gap:30px;flex-wrap:wrap}
+  .check b{color:var(--teal)}
+  .check .warn{color:var(--bad)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <a class="back" href="index.html">← 返回原型目录</a>
+
+  <header>
+    <div class="brand">斟韵<small>青绿</small></div>
+    <nav class="mode"><a href="#" class="on">唐诗</a><a href="#">宋词</a><a href="#">现代诗</a></nav>
+  </header>
+
+  <div class="ctl">
+    <button class="chip on" onclick="pickStyle(this)">李白 · 豪放</button>
+    <button class="chip" onclick="pickStyle(this)">杜甫 · 沉郁</button>
+    <button class="chip" onclick="pickStyle(this)">王维 · 空灵</button>
+    <button class="chip" onclick="pickStyle(this)">海子 · 质朴</button>
+    <span class="ref" id="ref">参考：<b>《山居秋暝》</b> · 王维</span>
+    <button class="gen" onclick="genPoem()">生成整首草稿</button>
+  </div>
+
+  <div class="poem-title"><b>《秋 雨》</b><span>七言绝句 · 平水韵 · 尤</span></div>
+
+  <div class="line" onclick="togglePanel('s2')">
+    <span class="no">一</span>
+    <span class="chars">暮雨敲窗入客舟<span class="rhyme"></span></span>
+  </div>
+  <div class="line" onclick="togglePanel('s2')">
+    <span class="no">二</span>
+    <span class="chars" id="l2">孤灯照壁<span class="cursor"></span></span>
+  </div>
+  <div class="suggest show" id="s2">
+    <span class="c" onclick="pick('l2','影悠悠')">影悠悠<span class="ok">尤 ✓</span></span>
+    <span class="c" onclick="pick('l2','岁华流')">岁华流<span class="ok">尤 ✓</span></span>
+    <span class="c" onclick="pick('l2','梦难收')">梦难收<span class="ok">尤 ✓</span></span>
+    <span class="tag">续句 · 均合尤韵</span>
+  </div>
+  <div class="line">
+    <span class="no">三</span>
+    <span class="chars">秋心已共梧桐老</span>
+  </div>
+  <div class="line" onclick="togglePanel('s4')">
+    <span class="no">四</span>
+    <span class="chars">一夜西风万木<b class="bad" id="bad">寒</b></span>
+  </div>
+  <div class="suggest" id="s4">
+    <span class="c" onclick="pick('bad','愁')">愁<span class="ok">尤 ✓</span></span>
+    <span class="c" onclick="pick('bad','洲')">洲<span class="ok">尤 ✓</span></span>
+    <span class="c" onclick="pick('bad','流')">流<span class="ok">尤 ✓</span></span>
+    <span class="tag">合韵字 · 十四寒 → 尤</span>
+  </div>
+
+  <div class="check">
+    <span>韵脚：<b>1 舟 · 2 悠 · 4 愁</b>　平水韵 <b>下平十一尤</b></span>
+    <span class="warn">「寒」出韵（寒属上平十四寒）→ 合韵字已候</span>
+    <span>格律：首句入韵 · 仄起平收</span>
+  </div>
+</div>
+
+<script>
+  function togglePanel(id){
+    document.querySelectorAll('.suggest').forEach(p=>p.classList.remove('show'));
+    document.getElementById(id).classList.add('show');
+  }
+  function pick(id,word){
+    if(id==='bad'){
+      const b=document.getElementById('bad');
+      b.outerHTML='<b>'+word+'</b>';
+    } else {
+      document.getElementById(id).innerHTML=word+'<span class="rhyme"></span>';
+    }
+    document.querySelectorAll('.suggest').forEach(p=>p.classList.remove('show'));
+  }
+  function genPoem(){
+    const ls=document.querySelectorAll('.line');
+    ls.forEach((l,i)=>{ l.style.opacity=0; l.style.transition='opacity .5s '+(i*.45)+'s'; setTimeout(()=>l.style.opacity=1,50); });
+  }
+  const REFS={
+    '李白 · 豪放':['《将进酒》','李白'],
+    '杜甫 · 沉郁':['《登高》','杜甫'],
+    '王维 · 空灵':['《山居秋暝》','王维'],
+    '海子 · 质朴':['《面朝大海，春暖花开》','海子']
+  };
+  function pickStyle(btn){
+    document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+    btn.classList.add('on');
+    const r=REFS[btn.textContent.trim()];
+    if(r) document.getElementById('ref').innerHTML='参考：<b>'+r[0]+'</b> · '+r[1];
+  }
+</script>
+</body>
+</html>

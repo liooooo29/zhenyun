@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>斟韵 · 原型 03 夜墨灯下</title>
+<style>
+  :root{
+    --night:#17110A;       /* 墨夜 */
+    --night-2:#201608;
+    --face:#241A0F;
+    --paper:#EADFC5;       /* 灯下绢纸 */
+    --gold:#C6A15B;        /* 旧金：焦点/韵点/光标 */
+    --gold-dim:rgba(198,161,91,.28);
+    --amber:#8F7A58;
+    --bad:#C25E4C;         /* 出韵：暗红 */
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:radial-gradient(1200px 700px at 30% -10%, var(--night-2), var(--night) 65%);
+    color:var(--paper);font-family:"Noto Serif SC","Songti SC","STSong",serif;min-height:100vh}
+  ::selection{background:var(--gold);color:var(--night)}
+
+  .wrap{max-width:900px;margin:0 auto;padding:34px 30px 90px}
+
+  header{display:flex;align-items:baseline;gap:24px;border-bottom:1px solid var(--gold-dim);padding-bottom:18px}
+  .brand{font-size:24px;letter-spacing:.34em;color:var(--paper)}
+  .brand small{font-size:11px;letter-spacing:.28em;color:var(--amber);margin-left:14px}
+  .mode{margin-left:auto;display:flex;gap:12px;font-size:13px}
+  .mode a{color:var(--amber);text-decoration:none;letter-spacing:.16em}
+  .mode a.on{color:var(--gold);border-bottom:1px solid var(--gold)}
+  .mode a:hover{color:var(--gold)}
+  .back{font-size:12px;color:var(--amber);text-decoration:none;letter-spacing:.14em;margin-right:2px}
+  .back:hover{color:var(--gold)}
+
+  .ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:22px 0 30px;font-size:13px}
+  .chip{font-family:inherit;font-size:12.5px;padding:6px 15px;border:1px solid var(--gold-dim);
+    background:transparent;color:var(--amber);border-radius:1px;cursor:pointer;letter-spacing:.1em}
+  .chip.on{color:var(--night);background:var(--gold);border-color:var(--gold)}
+  .chip:hover{border-color:var(--gold);color:var(--gold)}
+  .ref{color:var(--amber);margin-left:auto}
+  .ref b{color:var(--paper);font-weight:500}
+  button.gen{font-family:inherit;font-size:13px;letter-spacing:.2em;padding:8px 24px;
+    background:transparent;border:1px solid var(--gold);color:var(--gold);cursor:pointer;border-radius:1px}
+  button.gen:hover{background:var(--gold);color:var(--night)}
+  button.vertical{margin-left:8px;font-family:inherit;font-size:12px;padding:8px 14px;
+    border:1px solid var(--gold-dim);background:transparent;color:var(--amber);cursor:pointer;border-radius:1px}
+  button.vertical.on{color:var(--gold);border-color:var(--gold)}
+
+  .poem-title{font-size:19px;letter-spacing:.4em;color:var(--amber);margin:6px 0 10px}
+  .poem-title b{color:var(--paper);font-weight:500}
+
+  /* 诗句区：horizontal 默认；.vertical 时竖排 */
+  .canvas{display:flex;flex-wrap:wrap;gap:0 44px}
+  .line{flex:1 1 100%;display:flex;align-items:baseline;gap:20px;padding:15px 6px;
+    border-bottom:1px solid rgba(198,161,91,.08);cursor:pointer;position:relative;transition:background .16s}
+  .line:hover{background:rgba(198,161,91,.05)}
+  .no{font-size:11px;color:var(--amber);letter-spacing:.3em}
+  .chars{font-size:27px;letter-spacing:.5em;line-height:1.9}
+  .cursor{display:inline-block;width:2px;height:1.15em;background:var(--gold);vertical-align:-.16em;
+    animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .rhyme{position:relative;color:var(--gold)}
+  .rhyme::after{content:"";position:absolute;right:-14px;top:.4em;width:5px;height:5px;
+    background:var(--gold);border-radius:1px;opacity:.85}
+  .bad{color:var(--bad);text-decoration:underline wavy var(--bad) 1px;text-underline-offset:.3em}
+  .suggest{display:none;grid-row:2;flex:0 0 auto;writing-mode:vertical-rl;letter-spacing:.28em;
+    font-size:20px;color:var(--amber);border:1px solid var(--gold-dim);background:var(--face);
+    padding:16px 12px 16px 16px;margin:0 0 0 6px;align-self:stretch}
+  .suggest.show{display:block}
+  .suggest .c{cursor:pointer;color:var(--paper);padding-bottom:10px}
+  .suggest .c:hover{color:var(--gold)}
+  .suggest .tag{font-size:10px;color:var(--amber);letter-spacing:.2em}
+  .suggest .ok{color:var(--gold)}
+
+  .check{margin-top:38px;padding-top:18px;border-top:1px solid var(--gold-dim);
+    font-size:12.5px;color:var(--amber);letter-spacing:.14em;display:flex;gap:26px;flex-wrap:wrap}
+  .check b{color:var(--paper);font-weight:500}
+  .check .warn{color:var(--bad)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="back" href="index.html">← 目录</a>
+    <div class="brand">斟韵<small>夜读</small></div>
+    <nav class="mode"><a href="#" class="on">唐诗</a><a href="#">宋词</a><a href="#">现代诗</a></nav>
+  </header>
+
+  <div class="ctl">
+    <button class="chip on" onclick="pickStyle(this)">李白 · 豪放</button>
+    <button class="chip" onclick="pickStyle(this)">杜甫 · 沉郁</button>
+    <button class="chip" onclick="pickStyle(this)">王维 · 空灵</button>
+    <span class="ref" id="ref">参考 <b>《山居秋暝》</b> · 王维</span>
+    <button class="gen" onclick="genPoem()">生成整首草稿</button>
+    <button class="vertical" id="vt" onclick="vt()">竖排</button>
+  </div>
+
+  <div class="poem-title"><b>秋 雨</b>　七绝 · 平水韵 · 尤</div>
+
+  <div class="canvas" id="cv">
+    <div class="line">
+      <span class="no">一</span>
+      <span class="chars">暮雨敲窗入客舟<span class="rhyme"></span></span>
+    </div>
+    <div class="line">
+      <span class="no">二</span>
+      <span class="chars" id="l2">孤灯照壁<span class="cursor"></span></span>
+      <div class="suggest show" id="s2">
+        <span class="c" onclick="pick('l2','影悠悠')">影悠悠<span class="ok">·尤</span></span>
+        <span class="c" onclick="pick('l2','岁华流')">岁华流<span class="ok">·尤</span></span>
+        <span class="c" onclick="pick('l2','梦难收')">梦难收<span class="ok">·尤</span></span>
+        <span class="tag">续句 3 候选</span>
+      </div>
+    </div>
+    <div class="line">
+      <span class="no">三</span>
+      <span class="chars">秋心已共梧桐老</span>
+    </div>
+    <div class="line">
+      <span class="no">四</span>
+      <span class="chars">一夜西风万木<b class="bad" id="bad">寒</b></span>
+      <div class="suggest" id="s4">
+        <span class="c" onclick="pick('bad','愁')">愁<span class="ok">·尤</span></span>
+        <span class="c" onclick="pick('bad','洲')">洲<span class="ok">·尤</span></span>
+        <span class="c" onclick="pick('bad','流')">流<span class="ok">·尤</span></span>
+        <span class="tag">合韵字 · 十四寒→尤</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="check">
+    <span>韵脚 <b>舟 · 悠 · 愁</b>　平水韵下平十一尤</span>
+    <span class="warn">「寒」出韵 → 合韵字已候于右侧</span>
+    <span>首句入韵 · 仄起平收</span>
+  </div>
+</div>
+
+<script>
+  function pick(id,word){
+    if(id==='bad'){ document.getElementById('bad').textContent=word; document.getElementById('bad').style.color='var(--gold)';
+      document.getElementById('bad').style.textDecoration='none'; }
+    else document.getElementById(id).innerHTML=word+'<span class="rhyme"></span>';
+  }
+  function genPoem(){
+    const ls=document.querySelectorAll('.line');
+    ls.forEach((l,i)=>{ l.style.opacity=0; l.style.transition='opacity .5s '+(i*.5)+'s'; setTimeout(()=>l.style.opacity=1,40); });
+  }
+  /* 风格单选：高亮 + 参考诗联动 */
+  const REFS={
+    '李白 · 豪放':['《将进酒》','李白'],
+    '杜甫 · 沉郁':['《登高》','杜甫'],
+    '王维 · 空灵':['《山居秋暝》','王维']
+  };
+  function pickStyle(btn){
+    document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+    btn.classList.add('on');
+    const r=REFS[btn.textContent.trim()];
+    if(r) document.getElementById('ref').innerHTML='参考 <b>'+r[0]+'</b> · '+r[1];
+  }
+  function vt(){
+    const c=document.getElementById('cv');
+    const on=c.classList.toggle('v');
+    document.getElementById('vt').classList.toggle('on',on);
+    if(on){
+      c.style.display='grid'; c.style.gridTemplateColumns='repeat(4, auto)'; c.style.gap='26px'; c.style.alignItems='start';
+      document.querySelectorAll('.line').forEach(l=>{ l.style.flex='none'; l.style.display='grid'; l.style.gridTemplateRows='auto auto'; l.style.gap='12px'; });
+      document.querySelectorAll('.suggest').forEach(s=>{ s.style.gridRow='2'; s.style.writingMode='vertical-rl'; });
+    } else {
+      c.style.display='flex';
+      document.querySelectorAll('.line').forEach(l=>{ l.style.flex='1 1 100%'; l.style.display='flex'; l.style.gap='20px'; });
+      document.querySelectorAll('.suggest').forEach(s=>{ s.style.writingMode='horizontal-tb'; s.style.padding='14px 18px'; });
+    }
+  }
+</script>
+</body>
+</html>

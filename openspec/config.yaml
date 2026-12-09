@@ -1,0 +1,23 @@
+schema: spec-driven
+
+context: |
+  产品：斟韵——AI 辅助古典诗词创作工具（Next.js 15 + React 19 + Tailwind 4，bun）。
+  品牌：斟酌之间 · 诗意自成。
+  产品原则（所有工件须遵守）：
+  1. 用户落笔前 10 秒，零决定。每个要求用户做的决定，必须在他「有话要说」的当下帮到他。
+  2. 界面做减法，引擎做加法。用户感觉不到的智能才叫产品；数得清的开关只叫设置。
+  3. 不静默注入。凡进生成 prompt 的内容，必须在界面有可见来源、可弃可换。
+  4. 预设是例子，不是税目。诗家/诗风/参考篇 = 浏览路径与建议，永远可不选。
+  5. 补笔不是代笔。粒度分位：整篇=「试写」、起句=「起句三选」、续写=编辑器行内灰字（点头才入稿）。
+  技术事实：PoemState = {title,form,cipaiId,lines[],styleIds[],refIds[],extra,book,loneGoose}；
+  Form = jueju|lvshi|ci|modern；生成契约（buildGenerate JSON 输出）与体裁/韵书/校验规则不动。
+  七环（兴/意/象/法/篇/炼/集）是引擎地图，永远不做向导式 UI。
+  回归口径：bunx tsc --noEmit + bun test 全绿；视觉验收用 T3 preview 截图，不用无头浏览器。
+
+rules:
+  proposal:
+    - 必须包含「非目标（Non-Goals）」一节
+    - 一个 change 只装一个能独立合入的能力
+  tasks:
+    - 单个任务拆到 2 小时以内
+    - 每个 Phase 末尾有回归项（tsc + smoke）

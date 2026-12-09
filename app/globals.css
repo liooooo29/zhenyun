@@ -1,0 +1,1837 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f5f1e4;
+  --paper-2: #efe9d8;
+  --ink: #221a12;
+  --ink-2: #5a4e3e;
+  --accent: #9e2b25;
+  --accent-2: #7a5c3e;
+  --line: #d8cdb5;
+  --bad: #a63a2e;
+}
+
+html,
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-main);
+}
+
+/* 选中墨色：纸面勾选感 */
+::selection {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+html {
+  -webkit-tap-highlight-color: color-mix(in srgb, var(--accent) 15%, transparent);
+}
+
+/* ── 绢素纸纹：双层细点，墨色随主题 ───────────────────── */
+.paper-grain {
+  background-image:
+    radial-gradient(color-mix(in srgb, var(--ink) 3%, transparent) 1px, transparent 1px),
+    radial-gradient(color-mix(in srgb, var(--ink) 2.2%, transparent) 1px, transparent 1px);
+  background-size: 34px 34px, 51px 51px;
+  background-position: 0 0, 17px 17px;
+}
+
+/* ── 焦点可见（键盘）：鼠标点按不抢戏，键盘必有光环 ───── */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.input-ink:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ── 印泥按钮：硬投影，按下如盖章 ─────────────────────── */
+.btn-stamp {
+  font-family: inherit;
+  font-size: 14.5px;
+  letter-spacing: 0.18em;
+  padding: 8px 24px;
+  background: var(--accent);
+  color: #fbf7ec;
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+  box-shadow: 2px 3px 0 var(--shadow-ink);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+}
+.btn-stamp:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 86%, #000);
+}
+.btn-stamp:active:not(:disabled) {
+  transform: translate(2px, 3px);
+  box-shadow: 0 0 0 transparent;
+}
+.btn-stamp:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ── 印泥勾选框：原生框换纸墨皮，深色主题不露系统灰 ───────── */
+input[type='checkbox'] {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  display: inline-grid;
+  place-content: center;
+  background: transparent;
+  border: 1.5px solid color-mix(in srgb, var(--ink-2) 65%, transparent);
+  border-radius: 2px;
+  cursor: pointer;
+  vertical-align: middle;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+input[type='checkbox']:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+input[type='checkbox']:checked::after {
+  content: '✓';
+  font-size: 10px;
+  line-height: 1;
+  color: var(--paper);
+}
+
+/* ── 纸签面板：纸色底 + 朱砂左边 + 硬投影 ─────────────── */
+.panel-sign {
+  background: var(--paper-2);
+  border-left: 3px solid var(--accent);
+  border-radius: 2px;
+  box-shadow: 4px 6px 0 color-mix(in srgb, var(--shadow-ink) 55%, transparent);
+}
+
+/* ── 仅风格锚点徽标：无正文参考（版权期现代诗） ─────────── */
+.ref-anchor {
+  display: inline-block;
+  margin-left: 0.35em;
+  padding: 0 4px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius: 2px;
+  white-space: nowrap;
+  vertical-align: 1px;
+}
+
+/* ── 笺纸 chip：细线方角，选中反白 ─────────────────────── */
+.chip-paper {
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  color: var(--ink-2);
+  background: transparent;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+.chip-paper:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+.chip-paper:active {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.chip-paper.on {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+/* ── 下划线输入：纸面书写感 ───────────────────────────── */
+.input-ink {
+  font-family: inherit;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  color: var(--ink);
+  padding: 5px 2px;
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.input-ink::placeholder {
+  color: color-mix(in srgb, var(--ink-2) 55%, transparent);
+}
+.input-ink:focus {
+  border-bottom-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 4%, transparent);
+}
+select.input-ink,
+.select-ink > button {
+  cursor: pointer;
+}
+
+/* ── 纸墨下拉（SelectInk 自绘）：闭合态下划线，展开 panel-sign 玻璃浮层 ── */
+.select-ink {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.select-ink::after {
+  content: '';
+  position: absolute;
+  right: 11px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin-top: -5px;
+  border-right: 1.5px solid var(--ink-2);
+  border-bottom: 1.5px solid var(--ink-2);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.select-ink .select-pop {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 40;
+  min-width: 100%;
+  max-height: 264px;
+  overflow-y: auto;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+}
+/* 长列表滚动条也是主题的一分子：细条、墨色淡染，拒系统灰胖子（下拉 / 近作 / 纸屉共用一款） */
+.select-ink .select-pop,
+.side-works,
+.sheet-card {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--ink) 26%, transparent) transparent;
+}
+.select-ink .select-pop::-webkit-scrollbar,
+.side-works::-webkit-scrollbar,
+.sheet-card::-webkit-scrollbar {
+  width: 6px;
+}
+.select-ink .select-pop::-webkit-scrollbar-track,
+.side-works::-webkit-scrollbar-track,
+.sheet-card::-webkit-scrollbar-track {
+  background: transparent;
+}
+.select-ink .select-pop::-webkit-scrollbar-thumb,
+.side-works::-webkit-scrollbar-thumb,
+.sheet-card::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--ink) 26%, transparent);
+  border-radius: 3px;
+}
+.select-ink .select-pop::-webkit-scrollbar-thumb:hover,
+.side-works::-webkit-scrollbar-thumb:hover,
+.sheet-card::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--ink) 40%, transparent);
+}
+/* 菜单不是纸签：统一发丝边 + 浮影——压掉 panel-sign 的朱砂竖条/硬投影
+   （html 前缀抬选择器权重，盖过 [data-theme] .panel-sign 的边框/投影） */
+html .select-ink .select-pop {
+  border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  box-shadow:
+    0 10px 24px color-mix(in srgb, var(--ink) 14%, transparent),
+    inset 0 1px 0 color-mix(in srgb, #fff 35%, transparent);
+}
+.select-ink .select-pop button {
+  text-align: left;
+  padding: 5px 10px;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  border-radius: 6px;
+  color: var(--ink-2);
+  white-space: nowrap;
+  display: flex;
+  align-items: baseline;
+}
+/* 选项两列：体名居左（长名省略号），字句片数小字居右（定宽弹层里对齐成一列） */
+.select-ink .select-pop button .select-opt {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.select-ink .select-pop button .select-opt > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.select-opt-meta {
+  flex: none;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  opacity: 0.55;
+  font-variant-numeric: tabular-nums;
+}
+/* 选中 = 朱砂小勾 + 墨色（不做色板：强调色淡染在暖纸上必发闷）；
+   所有项预留勾位 12px，标签纵向对齐 */
+.select-ink .select-pop button::before {
+  content: '';
+  display: inline-block;
+  width: 12px;
+  margin-right: 4px;
+}
+.select-ink .select-pop button.on::before {
+  content: '✓';
+  color: var(--accent);
+}
+.select-ink .select-pop button.on {
+  color: var(--ink);
+}
+.select-ink .select-pop button:hover {
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  color: var(--ink);
+}
+/* SelectInk 挂在 nav.mode 里：隔绝体裁标签样式（.mode button）渗进下拉——
+   选项不是导航标签，不带导航底线/17 乐谱的 ♪；触发钮守 input-ink 纸墨契约
+   （html 前缀抬权重，盖过 .mode button 与 [data-theme] 的变体） */
+html .mode .select-ink > button {
+  border-bottom-color: var(--line);
+  color: var(--ink);
+  letter-spacing: 0.05em;
+}
+html .mode .select-ink > button:focus {
+  border-bottom-color: var(--accent);
+}
+html .mode .select-ink .select-pop button,
+html .mode .select-ink .select-pop button.on {
+  border-bottom: none;
+}
+html .mode .select-ink .select-pop button.on::after {
+  content: none;
+}
+
+/* ── 诗行 ─────────────────────────────────────────────── */
+.poem-line {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  padding: 17px 8px;
+  cursor: pointer;
+  border: none;
+  border-left: 2px solid transparent;
+  background: none;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+.poem-line:hover,
+.poem-line:focus-visible {
+  background: color-mix(in srgb, var(--accent) 4.5%, transparent);
+  border-left-color: var(--accent);
+}
+/* 出韵行：左侧红痕（置于 hover 之后，警示色不被悬停覆盖） */
+.poem-line.bad,
+.poem-line.bad:hover {
+  border-left-color: color-mix(in srgb, var(--bad) 60%, transparent);
+}
+.poem-line.v {
+  border-left: none;
+  width: auto;
+  align-self: flex-start;
+  align-items: flex-start;
+}
+/* 竖排列容器（05 册页 / 18 工作台列）：列＝竖排字块，开＝横排右起折叶——
+   一开装得下几列就几列（flex-wrap），满开换下一开、开与开竖叠往下读；
+   原先整块 writing-mode 竖排＝展册随句数无限变宽，22 行长调 2000px 全被 poem-page 的 clip 吃掉只剩尾列。
+   必须用真实类——Tailwind 扫描不到模板串拼接的任意属性 */
+.vcols {
+  writing-mode: horizontal-tb;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+/* 开内列行：row-reverse wrap＝列自右向左、满开下折；列组居中＝诗列居中开册
+   （05 的中缝就画在本区 50%——列缝 12 时正落六/七列缝心）。
+   列缝 12：12 栏×54＋11 缝×12＝780 ＋挖裱双边 22＝802 ≤ 824 页宽，满开全进版心
+   （旧 24 缝是 4 列一开制残留：928 开宽被 .poem-page clip 切掉首末列——2026-11-17 修） */
+.vcols .album-pages {
+  /* 栏位宽一处定：行字栏宽（line-chars 字号×行高＋ci-leaf 行 padding 横向）——
+     空栏 col-blank 与片签 ci-tag-v 都占满一栏位，各开同宽才齐（主题覆写变量即换算） */
+  --col-slot: calc(27px * 1.8 + 4px);
+  writing-mode: horizontal-tb;
+  display: flex;
+  flex-direction: row-reverse;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: flex-start;
+  column-gap: 12px;
+  width: 100%;
+}
+/* 列块各归竖排：容器已横排，列块内一切照旧继承竖排（行号/逐字/输入框都不用动） */
+.vcols .album-pages > * {
+  writing-mode: vertical-rl;
+}
+/* 落款随末列走：诗列竖叠后「卷尾」在最下一开的左下 */
+.vcols > .colophon {
+  align-self: flex-start;
+  margin: 0 0 0 14px;
+}
+/* 开叠（经折装）：开与开竖叠、开间折缝（细线＋折痕晕影）；开宽 max-content＝
+   kaiPlan 均匀开栏各开同宽，窄屏 clamp 回 wrap 不破版 */
+.album-kaishan {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.album-kaishan > .album-pages {
+  width: max-content;
+}
+/* 窄屏回退整宽：开内再 wrap（同旧观），桌面一律均匀开宽 */
+@media (max-width: 1000px) {
+  .album-kaishan > .album-pages {
+    width: 100%;
+  }
+}
+.album-kaishan > .album-pages + .album-pages {
+  margin-top: 22px;
+  padding-top: 10px;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  box-shadow: 0 -9px 16px -11px color-mix(in srgb, var(--ink) 34%, transparent);
+}
+/* 空栏占位：宽吃 --col-slot（同片签）；界行 border-left 吃 .album-pages > * 规则照画——文尽栏在 */
+.col-blank {
+  width: var(--col-slot);
+}
+.poem-line .line-no {
+  flex: none;
+  /* 槽宽只认 --no-w（noWidth 输出）：直接写 width 会被内联 style 压死，主题固定槽宽（09/14/19）没得赢 */
+  width: var(--no-w, 20px);
+  font-size: 12px;
+  color: var(--accent-2);
+  letter-spacing: 0.2em;
+}
+.poem-line .line-chars {
+  font-size: 27px;
+  letter-spacing: 0.5em;
+  line-height: 1.8;
+  color: var(--ink);
+  font-family: var(--font-poem);
+}
+@media (max-width: 640px) {
+  .poem-line .line-chars {
+    font-size: 24px;
+    letter-spacing: 0.42em;
+  }
+}
+/* 手改输入口：行字同款，落盘前一条淡墨虚线（空行打字 / 点行改字共用） */
+.line-input {
+  font-size: 27px;
+  letter-spacing: 0.5em;
+  line-height: 1.8;
+  color: var(--ink);
+  font-family: var(--font-poem);
+  background: none;
+  border: none;
+  border-bottom: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent);
+  outline: none;
+  resize: none;
+  padding: 0;
+  overflow: hidden;
+  white-space: pre;
+  flex: none;
+}
+.line-input::placeholder {
+  color: color-mix(in srgb, var(--ink-2) 55%, transparent);
+  letter-spacing: 0.5em;
+}
+.line-input:focus {
+  border-bottom-color: var(--accent);
+}
+.poem-line.v .line-input {
+  writing-mode: vertical-rl;
+}
+/* 灰字续写：下一行建议（视图态，未采纳不入稿）——灰字 --ink-2，采纳提示 --accent */
+.ghost-wrap {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+}
+.ghost-text {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  white-space: pre;
+  overflow: visible;
+  font-size: 27px;
+  letter-spacing: 0.5em;
+  line-height: 1.8;
+  font-family: var(--font-poem);
+  color: color-mix(in srgb, var(--ink-2) 72%, transparent);
+}
+.ghost-hint {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  opacity: 0.85;
+  align-self: center;
+  padding: 8px 2px;
+  white-space: nowrap;
+}
+.poem-line.v .ghost-text {
+  writing-mode: vertical-rl;
+}
+/* 半句续尾：灰尾巴紧接已打字（行内流，不叠字）；字体走 ghost-text，这里只管走位 */
+.ghost-text.ghost-suffix {
+  position: static;
+  inset: auto;
+  margin-left: -0.3em;
+}
+.poem-line.v .ghost-wrap {
+  flex-direction: column;
+  align-items: flex-start;
+}
+.poem-line.v .ghost-text.ghost-suffix {
+  margin-left: 0;
+  margin-top: -0.3em;
+}
+@media (max-width: 640px) {
+  .ghost-text {
+    font-size: 24px;
+    letter-spacing: 0.42em;
+  }
+}
+@media (max-width: 640px) {
+  .line-input {
+    font-size: 24px;
+    letter-spacing: 0.42em;
+  }
+}
+@media (pointer: coarse) {
+  /* 触控命中 ≥44px：导航、chips、链接、候选字扩边 */
+  .mode button,
+  .chip-paper,
+  .mode-link {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    min-height: 44px;
+  }
+  .cand {
+    padding: 12px 10px;
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* ── 韵脚印泥方 ───────────────────────────────────────── */
+.rhyme-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  margin-left: 0.32em;
+  vertical-align: 0.12em;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+/* ── 校样朱笔（19 今声显形，其余隐身）───────────────────── */
+.proof-mark {
+  display: none;
+}
+
+/* ── 出韵字：朱砂波浪 ─────────────────────────────────── */
+.char-bad {
+  color: var(--bad);
+  text-decoration: underline wavy var(--bad) 1.5px;
+  text-underline-offset: 0.28em;
+  text-decoration-thickness: 1.5px;
+  cursor: pointer;
+}
+
+/* ── 候选字句 ─────────────────────────────────────────── */
+.cand {
+  font-family: var(--font-poem);
+  font-size: 21px;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  padding: 6px 4px;
+  border: none;
+  border-bottom: 1px solid transparent;
+  color: var(--ink);
+  background: none;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.cand:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+.cand:active {
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+/* 校验带候选：点线下划线，常显可点性 */
+.cand-dot {
+  border-bottom: 1px dotted color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.cand-dot:hover {
+  border-bottom-color: var(--accent);
+}
+
+/* ── 导航文字链接 ─────────────────────────────────────── */
+.mode-link {
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: var(--ink-2);
+  padding: 6px 8px;
+  background: none;
+  border: none;
+  border-bottom: 1px solid transparent;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.mode-link:hover {
+  color: var(--ink);
+}
+.mode-link:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* ── 文档式书写台（prototypes/01-zhimo.html 布局契约）── */
+.topbar {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 12px 28px 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 2px;
+}
+.doc {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 14px 28px 90px;
+  width: 100%;
+}
+
+/* 题签：竖排字侧签 + 可编辑大标题 + 体裁导航 */
+.logo-side {
+  writing-mode: vertical-rl;
+  letter-spacing: 0.42em;
+  font-size: 30px;
+  line-height: 1;
+  padding: 8px 10px;
+  border-right: 2px solid var(--ink);
+  flex: none;
+}
+.logo-side small {
+  display: block;
+  font-size: 12px;
+  color: var(--ink-2);
+  letter-spacing: 0.3em;
+  margin-top: 14px;
+}
+.meta-sub {
+  font-size: 17px;
+  color: var(--ink-2);
+  letter-spacing: 0.28em;
+  margin-top: 10px;
+}
+.mode-seg {
+  display: contents; /* 体裁按钮组：默认不介入布局，主题可将其收拢为分段控件 */
+}
+.mode {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-top: 18px;
+}
+.mode button {
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--ink-2);
+  letter-spacing: 0.14em;
+  padding: 6px 4px;
+  border: none;
+  border-bottom: 1px solid transparent;
+  background: none;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+.mode button.on {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+.mode button:hover {
+  color: var(--ink);
+}
+.mode button:active {
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+/* 控制条：体裁/风格/参考诗/生成，单行内联 */
+.ctl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin: 28px 0 30px;
+}
+
+/* 韵印浮标：右下角常驻（无事素印、出韵红点计数），点开校验浮层 */
+.check-seal {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 40;
+  width: 44px;
+  height: 44px;
+  border-radius: 4px;
+  border: 1.5px solid color-mix(in srgb, var(--ink-2) 55%, transparent);
+  background: var(--paper);
+  color: var(--ink-2);
+  font-family: var(--font-poem);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 2px 3px 0 color-mix(in srgb, var(--ink) 12%, transparent);
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.check-seal:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.check-seal[aria-expanded='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.check-seal-dot {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: var(--bad);
+  color: var(--paper);
+  font-family: var(--font-sans, sans-serif);
+  font-size: 11px;
+  font-style: normal;
+  line-height: 18px;
+  text-align: center;
+}
+
+/* 校验浮层：印上方展开——色带＋换字＋韵书/孤雁（读数窄栏，Esc 收起） */
+.check-panel-float {
+  position: fixed;
+  right: 20px;
+  bottom: 74px;
+  z-index: 40;
+  width: min(496px, calc(100vw - 40px));
+  max-height: min(60vh, 520px);
+  overflow-y: auto;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 14px 16px;
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--ink) 16%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--ink-2);
+  letter-spacing: 0.12em;
+}
+.check-panel-float .warn {
+  color: var(--bad);
+}
+.check-panel-ctl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+/* 校验带 · 韵部色带：换韵分组各一条（组名签＋韵字珠＋脚数），出韵字另条朱色、换字就地一行 */
+.check-ribbons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.check-ribbon {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: color-mix(in srgb, var(--line) 28%, transparent);
+  border-radius: 3px;
+  padding: 6px 10px;
+}
+.check-tag {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--paper);
+  background: var(--ink-2);
+  border-radius: 2px;
+  padding: 1px 8px;
+  white-space: nowrap;
+}
+.check-ribbon.is-out {
+  background: color-mix(in srgb, var(--bad) 8%, transparent);
+}
+.check-ribbon.is-out .check-tag {
+  background: var(--bad);
+}
+.check-glyphs {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+/* 韵字珠：字大号、行号小字居下；只作读数不带点击（珠宽收紧让脚数同行，窄屏自然换行） */
+.check-glyph {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 26px;
+  padding: 2px 3px;
+  border: 1px solid color-mix(in srgb, var(--line) 90%, transparent);
+  border-radius: 3px;
+  font-family: var(--font-poem);
+  font-size: 17px;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.check-glyph small {
+  font-family: var(--font-sans, sans-serif);
+  font-size: 9px;
+  letter-spacing: 0.05em;
+  color: var(--ink-2);
+  line-height: 1.2;
+}
+.check-glyph.is-bad {
+  border-color: var(--bad);
+  color: var(--bad);
+}
+.check-meta {
+  margin-left: auto;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.check-fix {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+/* 改笔史：句级回退（校验带下、卷尾上） */
+.version-trail {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--ink-2);
+  letter-spacing: 0.12em;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.version-head {
+  letter-spacing: 0.24em;
+}
+.version-row {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+.version-no {
+  flex: none;
+  opacity: 0.7;
+}
+.version-diff {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.version-diff s {
+  opacity: 0.55;
+}
+.version-diff b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* 卷尾：引擎状态落款 */
+.foot {
+  margin-top: 56px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--ink-2);
+  letter-spacing: 0.18em;
+}
+
+/* ── 长卷（18）：轴杆卷框 + 横轴展卷 + 卷首题跋/卷尾落款 ── */
+.scroll-wrap {
+  background: var(--accent-2);
+  padding: 14px 10px 10px;
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--shadow-ink) 80%, transparent);
+}
+.scroll {
+  overflow-x: auto;
+  background: linear-gradient(180deg, var(--paper), var(--paper-2) 96%);
+  border-top: 3px solid var(--accent-2);
+  border-bottom: 3px solid var(--accent-2);
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--accent-2) 65%, transparent) color-mix(in srgb, var(--ink) 8%, transparent);
+}
+.scroll::-webkit-scrollbar {
+  height: 8px;
+}
+.scroll::-webkit-scrollbar-track {
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+.scroll::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--accent-2) 60%, transparent);
+  border-radius: 4px;
+}
+.scroll-in {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-start;
+  padding: 26px 40px 24px;
+  min-width: max-content;
+}
+.scroll-in > .col-wrap {
+  writing-mode: vertical-rl;
+  margin-right: 26px;
+}
+.preface {
+  writing-mode: vertical-rl;
+  font-size: 13px;
+  color: var(--ink-2);
+  letter-spacing: 0.3em;
+  /* row-reverse：卷首在最右、内侧在左——间距挂 margin-left（＋首列 margin-right 26 ＝ 卷首距正文 34）；
+     原 margin-right 挂在外侧，间距白给画框边 */
+  margin-left: 8px;
+  padding-top: 4px;
+  flex: none;
+}
+.colophon {
+  writing-mode: vertical-rl;
+  /* row-reverse：落款在最左、内侧在右——margin-left 挂在外侧＝贴死末列（间距 0），挂 margin-right */
+  margin-right: 18px;
+  font-size: 15px;
+  letter-spacing: 0.28em;
+  flex: none;
+  display: flex;
+  align-items: center;
+}
+.seal {
+  display: inline-flex;
+  border: 2px solid var(--accent);
+  color: var(--accent);
+  writing-mode: vertical-rl;
+  font-size: 15px;
+  padding: 5px 3px;
+  margin-left: 14px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+/* ── 词牌分片：片题 + 分片隔断 + 长调双栏（上阕｜下阕） ── */
+.stanza-break {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 12px 8px 8px;
+  color: var(--accent-2);
+  font-size: 11px;
+  letter-spacing: 0.38em;
+}
+.stanza-break::before,
+.stanza-break::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: color-mix(in srgb, var(--accent-2) 26%, transparent);
+}
+.stanza-break span {
+  flex: none;
+}
+.ci-col-tag {
+  font-size: 11px;
+  letter-spacing: 0.42em;
+  color: var(--accent-2);
+  text-align: center;
+  padding-bottom: 8px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent-2) 22%, transparent);
+}
+.ci-duo {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap; /* 保险：任何容器里装不下就上下叠，不出横向滚动条 */
+  row-gap: 24px;
+}
+.ci-duo-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.ci-duo-col + .ci-duo-col {
+  margin-left: 18px;
+  padding-left: 36px;
+  border-left: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+}
+/* 双栏半幅：行距收紧 + 不折行，七言一句到底 */
+.ci-duo .line-chars {
+  letter-spacing: 0.28em;
+  white-space: nowrap;
+}
+.ci-duo .poem-line {
+  gap: 12px;
+}
+/* 窄屏双栏装不下（两列实宽 ~750，容器 1050 以下只剩 ~760/664）：
+   上阕/下阕改上下叠，隔断转横线；桌面 1050 以上并排不变 */
+@media (max-width: 1050px) {
+  .ci-duo {
+    flex-direction: column;
+    align-items: center;
+    row-gap: 0;
+  }
+  .ci-duo-col + .ci-duo-col {
+    margin-left: 0;
+    padding-left: 0;
+    border-left: none;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+  }
+}
+.ci-tag-v {
+  writing-mode: vertical-rl;
+  font-size: 12px;
+  letter-spacing: 0.34em;
+  color: var(--accent-2);
+  padding: 4px 3px;
+  flex: none;
+  align-self: flex-start;
+}
+/* 册页片签占满一栏位（同空栏 --col-slot）：签盒等宽各开才齐、版心才对轴；
+   外盒横排居中（[data-theme] 抬特异性压住主题 > * 的竖排），签文自己竖排贴顶；
+   盒拉满列高让界行随栏走（同栏缝竖线）。卷轴片签（.ci-tag-col）不走此道 */
+[data-theme] .vcols .album-pages > .ci-tag-v {
+  writing-mode: horizontal-tb;
+  width: var(--col-slot);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  align-self: stretch;
+}
+[data-theme] .vcols .album-pages > .ci-tag-v > i {
+  writing-mode: vertical-rl;
+  font-style: normal;
+}
+/* 卷轴片间竖签：与前后列拉开呼吸 */
+.scroll-in > .col-wrap.ci-tag-col {
+  margin-right: 42px;
+  margin-left: 30px;
+}
+/* 竖排长调叶：列收紧（序号槽不可撑宽列距，否则款记被挤出画外） */
+.ci-leaf .poem-line {
+  padding: 12px 2px;
+}
+.ci-leaf .line-no {
+  font-size: 10px;
+  letter-spacing: 0.06em;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ── 黄色引导条（无 CLI） ─────────────────────────────── */
+.warn-banner {
+  background: #efe3b8;
+  color: #4a3d16;
+  border-bottom: 1px solid #c9b266;
+}
+
+/* ── 复制成功 toast ───────────────────────────────────── */
+.toast {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  z-index: 50;
+  border-radius: 2px;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 8px 12px;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  box-shadow: 2px 3px 0 var(--shadow-ink);
+  animation: poem-in 0.25s ease both;
+}
+
+/* ── 生成行浮现：错峰 fade-in ─────────────────────────── */
+@keyframes poem-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-poem-in {
+  animation: poem-in 0.5s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-poem-in,
+  .animate-pulse,
+  .toast,
+  .caret {
+    animation: none;
+  }
+  .btn-stamp,
+  input[type='checkbox'],
+  .chip-paper,
+  .input-ink,
+  .toast,
+  .poem-line,
+  .cand,
+  .mode-link,
+  .line-input,
+  .side-work,
+  .side-work-t,
+  .say-eg,
+  .say-manual,
+  .manual-addline,
+  .mode button,
+  .pager button,
+  .select-ink .select-pop button {
+    transition: none;
+  }
+}
+
+/* ── 入口 v3：侧栏即集子 + 豆包式开口 + 判词导语 + 行上直改 ── */
+.app-shell {
+  display: flex;
+  align-items: stretch;
+}
+.main-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 侧栏（集子）：斟韵 + ＋新作 + 近作倒序 —— 纸签层次：题签头 / 印章钮 / 界题 / 纸签列 / 落款 */
+.side {
+  width: 232px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 26px 16px 16px;
+  border-right: 1px solid var(--line);
+  background: color-mix(in srgb, var(--paper) 86%, var(--ink) 7%);
+  position: relative;
+  /* 侧栏即集子：右缘书脊沟影 + 装订线 */
+  box-shadow: inset -9px 0 14px -11px color-mix(in srgb, var(--ink) 26%, transparent);
+}
+.side::after {
+  content: '';
+  position: absolute;
+  top: 18px;
+  bottom: 18px;
+  right: 5px;
+  width: 1px;
+  background: repeating-linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--ink-2) 38%, transparent) 0 5px,
+    transparent 5px 12px
+  );
+  pointer-events: none;
+}
+.side-head {
+  padding: 0 6px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.side-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.side-logo {
+  font-family: var(--font-brand);
+  font-size: 27px;
+  line-height: 1.15;
+  letter-spacing: 0.18em;
+  user-select: none;
+  color: var(--ink);
+}
+.side-tag {
+  margin-top: 9px;
+  font-size: 10px;
+  letter-spacing: 0.32em;
+  color: var(--ink-2);
+  opacity: 0.82;
+}
+.side-new {
+  align-self: stretch;
+  font-size: 13px;
+  letter-spacing: 0.34em;
+  padding: 9px 0;
+  text-align: center;
+}
+.side-sec {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 2px 6px 0;
+  font-size: 11px;
+  letter-spacing: 0.38em;
+  color: var(--ink-2);
+}
+.side-sec::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.side-works {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+  border-top: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
+}
+.side-empty {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: var(--ink-2);
+  opacity: 0.72;
+  padding: 14px 8px;
+}
+.side-empty small {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  opacity: 0.85;
+}
+.side-work {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  text-align: left;
+  padding: 11px 10px 11px 12px;
+  border: none;
+  border-left: 2px solid transparent;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
+  background: none;
+  color: var(--ink-2);
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.side-work:hover {
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+  color: var(--ink);
+}
+.side-work:hover .side-work-t {
+  color: var(--ink);
+}
+.side-work.on {
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+  border-left-color: var(--accent);
+  color: var(--ink-2);
+}
+.side-work.on .side-work-t {
+  color: var(--ink);
+}
+.side-work-t {
+  font-family: var(--font-poem);
+  font-size: 15.5px;
+  letter-spacing: 0.12em;
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.15s ease;
+}
+.side-work-m {
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  opacity: 0.72;
+}
+.side-foot {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: auto;
+  padding: 12px 6px 2px;
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--ink-2);
+}
+.side-seal {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  background: var(--accent);
+  color: color-mix(in srgb, var(--paper) 92%, white);
+  font-family: var(--font-brand);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.05;
+  writing-mode: vertical-rl;
+  border-radius: 2px;
+  box-shadow: 1px 1px 0 color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.side-seal-top {
+  width: 24px;
+  height: 24px;
+  font-size: 9.5px;
+  transform: translateY(1px) rotate(-2deg);
+}
+
+/* 判词导语：落纸页首行（体裁判词 + 师法来源 +「不师法」出口） */
+.lead {
+  margin: -4px 0 20px;
+  font-family: var(--font-poem);
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  color: var(--ink-2);
+}
+
+/* 窄屏：侧栏收成顶栏（近作横滚） */
+@media (max-width: 720px) {
+  .app-shell {
+    flex-direction: column;
+  }
+  .side {
+    width: auto;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    padding: 12px 14px;
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+    box-shadow: none;
+  }
+  .side::after {
+    display: none;
+  }
+  .side-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 0;
+    border-bottom: none;
+  }
+  .side-brand {
+    align-items: center;
+    gap: 8px;
+  }
+  .side-logo {
+    font-size: 18px;
+    letter-spacing: 0.2em;
+  }
+  .side-tag {
+    margin-top: 0;
+  }
+  .side-new {
+    align-self: auto;
+    padding: 7px 14px;
+  }
+  .side-sec {
+    padding: 0;
+  }
+  .side-works {
+    flex-direction: row;
+    overflow-x: auto;
+    flex: 1 1 100%;
+    border-top: none;
+  }
+  .side-work {
+    width: auto;
+    white-space: nowrap;
+    border-bottom: none;
+    border-left: none;
+    border-top: 2px solid transparent;
+    padding: 6px 10px;
+  }
+  .side-work.on {
+    border-top-color: var(--accent);
+  }
+  .side-work-m {
+    display: none;
+  }
+  .side-foot {
+    border-top: none;
+    padding-top: 0;
+    margin-left: auto;
+    margin-top: 0;
+  }
+}
+
+/* ── 产品形态 v4：说想 / 设置 / 干净诗页 / 动作条 ───────────────── */
+/* 说想（空页）：一框心有所想 + 例句 +〔作诗〕 */
+.say-wrap {
+  padding: 56px 8px 40px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+.say-input {
+  width: 100%;
+  font-family: var(--font-poem);
+  font-size: 24px;
+  letter-spacing: 0.1em;
+  line-height: 1.8;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  color: var(--ink);
+  padding: 10px 2px;
+  resize: none;
+  outline: none;
+}
+.say-input::placeholder {
+  color: var(--ink-2);
+  opacity: 0.55;
+}
+.say-input:focus {
+  border-bottom-color: var(--accent);
+}
+.say-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+.say-eg {
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--ink-2);
+  cursor: pointer;
+  border: none;
+  border-bottom: 1px dashed var(--line);
+  background: none;
+  padding: 0 0 2px;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.say-eg:hover {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+.say-row .btn-stamp {
+  margin-left: auto;
+}
+/* 「或 自己写 →」：不借 AI 的另一条路（轻链式，居中一行） */
+.say-manual {
+  display: block;
+  margin: 18px auto 0;
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: var(--ink-2);
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 2px 0;
+  transition: color 0.15s ease;
+}
+.say-manual:hover {
+  color: var(--ink);
+}
+
+/* ── 自写台：选诗体 + 逐句动笔 + 校验带（不借 AI） ───────────────── */
+.manual-doc {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 26px 4px 10px;
+}
+.manual-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 18px;
+  margin-bottom: 30px;
+}
+.manual-title {
+  min-width: 12em;
+  flex: none;
+  /* 题位是题，不是控件：宋体大字、字距放开，placeholder 淡到不抢题 */
+  font-family: var(--font-poem);
+  font-size: 21px;
+  letter-spacing: 0.12em;
+}
+.manual-title::placeholder {
+  color: color-mix(in srgb, var(--ink-2) 32%, transparent);
+}
+.manual-hint {
+  margin-left: auto;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: var(--ink-2);
+  opacity: 0.7;
+}
+.manual-ai {
+  display: flex;
+  cursor: pointer;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: var(--ink-2);
+  user-select: none;
+}
+/* 「仅供参考」角标化：小签一枚贴带尾，不跟动作项抢视线 */
+.check-note {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--ink-2);
+  opacity: 0.5;
+  border: 1px solid color-mix(in srgb, var(--ink-2) 28%, transparent);
+  border-radius: 2px;
+  padding: 0 5px;
+  align-self: center;
+}
+.manual-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.manual-addline {
+  align-self: flex-start;
+  margin: 14px 0 0 46px;
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: var(--ink-2);
+  cursor: pointer;
+  border: none;
+  border-bottom: 1px dashed var(--line);
+  background: none;
+  padding: 0 0 2px;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.manual-addline:hover {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+/* 设置面板：一项一行 · 一项一个改法 · 一维一件 */
+.set-wrap {
+  padding: 26px 4px 10px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+.set-hint {
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: var(--ink-2);
+  opacity: 0.7;
+  margin-bottom: 16px;
+}
+.set-row {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 13px 4px;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
+}
+.set-row .lb {
+  flex: none;
+  width: 4em;
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  color: var(--accent-2);
+}
+.set-row .val {
+  flex: 1;
+  font-size: 17px;
+  letter-spacing: 0.12em;
+  color: var(--ink);
+  min-width: 0;
+}
+.set-row .act {
+  flex: none;
+}
+.set-row .val-edit {
+  flex: 1;
+  font-family: var(--font-poem);
+  font-size: 17px;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--accent);
+  outline: none;
+  padding: 2px 0;
+}
+/* 荐角标：AI 默认值的出处；用户动过即摘 */
+.rec-tag {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius: 2px;
+  padding: 1px 5px;
+  margin-left: 0.7em;
+  vertical-align: 0.18em;
+}
+.set-multi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.set-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 4px 14px;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
+}
+.set-foot {
+  display: flex;
+  justify-content: flex-end;
+  padding: 22px 4px 8px;
+}
+
+/* 生成旁可选小框「模型」：留空＝跟随 CLI 默认 */
+.set-model {
+  margin-right: auto;
+  max-width: 220px;
+  padding: 6px 10px;
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--ink-2);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+.set-model::placeholder {
+  color: var(--ink-2);
+  opacity: 0.55;
+}
+.set-model:focus {
+  border-color: var(--accent);
+}
+
+/* 干净诗页：题 · 形式小字（+ 多稿翻页）· 诗 */
+.poem-title {
+  font-family: var(--font-poem);
+  font-size: 38px;
+  letter-spacing: 0.12em;
+  line-height: 1.25;
+  color: var(--ink);
+  margin: 2px 0 0;
+  font-weight: 400;
+}
+.meta-sub {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 15px;
+}
+.pager {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 13px;
+}
+.pager button {
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: var(--ink-2);
+  background: none;
+  border: none;
+  border-bottom: 1px solid transparent;
+  padding: 2px 2px;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.pager button:hover {
+  color: var(--ink);
+}
+.pager button.on {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+.pager .arrow {
+  letter-spacing: 0;
+  padding: 0 2px;
+}
+.pager .pos {
+  color: var(--ink-2);
+  opacity: 0.7;
+  letter-spacing: 0.12em;
+}
+.verse {
+  margin: 22px 0 0;
+}
+/* 读页行吃工作台 .poem-line 素材合同（.verse-line/.verse-no/.verse-chars 已退休）；
+   读页行不设交互——指针归零、悬停不起手（底色/侧线是工作台可点暗示，读页亮了就是骗人点） */
+.poem-page .poem-line {
+  cursor: default;
+}
+.poem-page .poem-line:hover,
+.poem-page .poem-line:focus-visible {
+  background: none;
+  border-left-color: transparent;
+}
+/* 素材晕团/飞白可散出画框（08 等）：水平收口防页面横滚；垂直放行（06 鱼尾负位移在外） */
+.poem-page {
+  overflow-x: clip;
+}
+/* 叶缘装饰探出页宽（05 题签挂叶脊缘外、06 书耳挑栏外）：clip 照旧防横滚，缘外放行 48px——
+   页宽收口线贴着内容边（824），不放行则题签只剩 2px（2026-11-17 实证）；08 晕团维持原收口。
+   必须双轴 clip：overflow-x:clip ＋ overflow-y:visible 的混轴把 clip-margin 整个作废（同日实证）；
+   双轴 clip 的纵向外溢由 48px 边距放行（06 鱼尾负位移远在数 px 内） */
+[data-theme='05'] .poem-page,
+[data-theme='06'] .poem-page {
+  overflow: clip;
+  overflow-clip-margin: 48px;
+}
+/* 现代诗行块＝全局排印合同：特异性（:root 提到 0,4,0）压过 [data-theme] .line-chars（0,3,0，
+   themes.css 后导入同级必赢）——主题字级只管古典行，自由行的疏排归这里管 */
+:root .poem-line .line-chars.free {
+  letter-spacing: 0.12em;
+  font-size: 20px;
+  line-height: 1.8;
+}
+.caret {
+  display: inline-block;
+  width: 3px;
+  height: 1.05em;
+  background: var(--accent);
+  vertical-align: -0.15em;
+  margin-left: 0.15em;
+  animation: blink 1s steps(1) infinite;
+}
+
+/* 动作条：〔用这稿〕〔再作〕〔详情〕+ 详情纸屉（近作只在侧栏） */
+.acts-wrap {
+  position: relative;
+}
+.acts {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 40px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  position: relative;
+}
+.acts .grow {
+  flex: 1;
+}
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: color-mix(in srgb, var(--ink) 26%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 40;
+  padding: 24px;
+}
+.sheet-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  max-width: 520px;
+  width: 100%;
+  max-height: 86vh;
+  overflow: auto;
+  padding: 22px 24px;
+  box-shadow: 0 14px 40px color-mix(in srgb, var(--ink) 22%, transparent);
+  animation: sheet-in 0.22s ease;
+}
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.sheet-card h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  letter-spacing: 0.22em;
+  font-weight: 400;
+  color: var(--ink);
+}
+.sheet-card .rec {
+  font-size: 13px;
+  line-height: 1.9;
+  letter-spacing: 0.06em;
+  color: var(--ink-2);
+  margin: 10px 0 14px;
+}
+.sheet-card dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 7px 16px;
+  margin: 0;
+  font-size: 13px;
+}
+.sheet-card dt {
+  letter-spacing: 0.18em;
+  color: var(--accent-2);
+}
+.sheet-card dd {
+  margin: 0;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+.sheet-card .close-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+
+@media (max-width: 640px) {
+  .poem-title {
+    font-size: 30px;
+  }
+  :root .poem-line .line-chars.free {
+    font-size: 18px;
+  }
+  .say-input {
+    font-size: 19px;
+  }
+}

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>斟韵 · UI 原型目录</title>
+<style>
+  body{background:#F5F1E4;color:#221A12;font-family:"Noto Serif SC","Songti SC","STSong",serif;
+    padding:60px 40px;max-width:760px;margin:0 auto}
+  h1{font-size:26px;letter-spacing:.3em;font-weight:500}
+  .sub{font-size:13px;color:#5A4E3E;letter-spacing:.2em;margin:10px 0 20px}
+  .seg{font-size:12px;color:#9E2B25;letter-spacing:.3em;margin:24px 0 4px}
+  a{display:block;padding:18px 0;border-bottom:1px solid #D8CDB5;text-decoration:none;color:#221A12}
+  a:hover b{color:#9E2B25}
+  b{font-size:19px;letter-spacing:.14em;font-weight:500}
+  small{display:block;margin-top:8px;font-size:12.5px;color:#5A4E3E;letter-spacing:.08em;line-height:1.9}
+  .tag{font-size:11px;color:#9E2B25;letter-spacing:.2em;margin-left:10px}
+  a.dead{opacity:.4}
+  a.dead:hover{opacity:.6}
+
+  details.fold{background:#EFE9D8;border:1px solid #D8CDB5;padding:4px 22px 14px;margin:26px 0 10px}
+  details.fold summary{cursor:pointer;font-size:14px;letter-spacing:.26em;color:#5A4E3E;padding:14px 0 8px;user-select:none}
+  details.fold summary b{font-size:14px;letter-spacing:.26em}
+  details.fold[open] summary{color:#9E2B25;border-bottom:1px solid #D8CDB5;margin-bottom:6px}
+  details.fold a{padding:15px 0}
+</style>
+</head>
+<body>
+  <h1>斟韵 · 原型</h1>
+  <div class="sub">已收录的 15 个主题默认折叠（点标题展开后可逐个预览），全部进内置主题清单。</div>
+
+  <details class="fold">
+    <summary>▸ 已收录主题 · 15 个（点击展开）</summary>
+
+    <div class="seg">A · 基准系</div>
+    <a href="01-zhimo.html"><b>01 绢素 · 印泥</b><span class="tag">✓ 已选基准</span>
+      <small>宣纸绢白 × 暖墨 × 朱砂只作印泥批注；竖排题签；韵脚为朱印小点。文人桌案气质。</small></a>
+    <a href="04-gezhi.html"><b>04 朱丝栏 · 稿纸</b>
+      <small>红栏稿纸为底：每句一排七字宫格、一字一格，光标占格，格线即格律的视觉化。</small></a>
+    <a href="05-ceye.html"><b>05 册页 · 题跋</b>
+      <small>竖排题跋式：诗句如册页纵列右起，候选作行间夹注，左下留白落款付印。画作气质。</small></a>
+    <a href="06-keben.html"><b>06 宋椠 · 刻本</b>
+      <small>宋刻本书页：双栏框、版心符、大字密排；韵脚朱点、出韵围红框；候选如眉批小字。</small></a>
+    <a href="07-dongsu.html"><b>07 冬素 · 雪笺</b>
+      <small>近乎纯白的雪笺：墨点标韵脚，朱砂只留给印章式按钮与出韵；留白最大化。</small></a>
+
+    <div class="seg">B · 基准外</div>
+    <a href="08-mohai.html"><b>08 墨海 · 当代水墨</b>
+      <small>展厅气质：大幅墨晕垫在诗后，字大疏朗；朱砂印式按钮；候选如白笺浮于墨上。</small></a>
+    <a href="09-cike.html"><b>09 此刻 · 数字极简</b>
+      <small>瑞士网格 × 等宽注释：黑、白、一条客观的沧红给「出韵」；行号为 mono；工具理性气质。</small></a>
+    <a href="10-shanhai.html"><b>10 山海 · 青绿</b>
+      <small>青绿山水用色：绢帛底 × 石青石绿 × 金；韵点为金、出韵为土红；山形一道为题记。</small></a>
+    <a href="11-zhuta.html"><b>11 朱拓 · 碑帖</b>
+      <small>乌墨拓底 × 拓文绢色；大字厚排如碑刻，朱砂印与出韵标记；拓片纹理。</small></a>
+
+    <div class="seg">C · 骨架级新收录</div>
+    <a href="13-shouzhai.html"><b>13 手札 · 行楷</b>
+      <small>手写气质：行楷字体 + 红笔圈改批注；候选如胶带便签斜贴页边。</small></a>
+    <a href="14-haibao.html"><b>14 诗展 · 海报</b>
+      <small>展览海报：104px 超大「秋 雨」主视觉，空心大序号，底部操作条；一屏一作的构图。</small></a>
+    <a href="15-huajuan.html"><b>15 山水 · 画卷</b>
+      <small>画上题诗：三重山峦叠绢、诗浮于画上、右侧竖排题签；诗被放进一幅山水里。</small></a>
+    <a href="16-huozu.html"><b>16 活字 · 铅块</b>
+      <small>一字一物：整行是铅字块阵列而非连续文本；韵脚朱记、出韵字块被剔出悬空；候选像字模盒。</small></a>
+    <a href="17-qupai.html"><b>17 曲牌 · 乐谱</b>
+      <small>词本可唱：诗行如乐句，韵脚是音符 ♪、出韵是离调 ♭、候选是待补的小节；1 = 尤。</small></a>
+    <a href="18-changjuan.html"><b>18 长卷 · 横轴</b>
+      <small>布局轴换掉：整首诗横陈一条卷面、横向滚动，卷首题跋、卷尾落款钤印；轴杆与缎面质感。</small></a>
+
+    <div class="seg">未入选</div>
+    <a class="dead" href="02-shiwen.html"><b>02 文献 · 网格</b><span class="tag">已弃</span>
+      <small>极浅纸白 × 古籍靛，IDE 式内联续句 + 右固定校验栏。</small></a>
+    <a class="dead" href="03-yemo.html"><b>03 夜墨 · 灯下</b><span class="tag">已弃</span>
+      <small>墨夜 × 旧金 × 灯下绢纸，金线光标与竖排旁批。</small></a>
+    <a class="dead" href="12-shiling.html"><b>12 诗令 · 终端</b><span class="tag">未入选</span>
+      <small>代码气质：诗稿如文件、候选如 IDE 补全、校验如 lint。（方向未选）</small></a>
+  </details>
+
+  <div style="margin-top:34px;font-size:12px;color:#5A4E3E;letter-spacing:.14em">演示数据为示例生成内容 · 非真人作品</div>
+</body>
+</html>

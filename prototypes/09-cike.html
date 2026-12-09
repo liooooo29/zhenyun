@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>斟韵 · 原型 09 此刻数字极简</title>
+<style>
+  :root{
+    --bg:#FAFAF8;
+    --ink:#141414;
+    --ink-2:#9B9B94;
+    --line:#E8E8E2;
+    --bar:#141414;
+    --bad:#C0392B;      /* 出韵：唯一彩色 */
+    --mono:"SF Mono","Cascadia Code","JetBrains Mono",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;min-height:100vh;font-size:15px}
+  .shici{font-family:"Noto Serif SC","Songti SC","STSong",serif}
+  .wrap{max-width:900px;margin:0 auto;padding:0 42px 90px}
+
+  .back{display:inline-block;margin-top:26px;font-size:12px;color:var(--ink-2);text-decoration:none;font-family:var(--mono);letter-spacing:.04em}
+  .back:hover{color:var(--ink)}
+
+  header{display:flex;align-items:baseline;gap:22px;padding:22px 0 16px;border-bottom:1px solid var(--line)}
+  .brand{font-size:20px;letter-spacing:.22em}
+  .brand small{font-size:10.5px;color:var(--ink-2);font-family:var(--mono);letter-spacing:.14em;margin-left:12px}
+  .path{font-size:12px;color:var(--ink-2);font-family:var(--mono);flex:1;margin-left:4px}
+  .mode{display:flex;gap:16px;font-size:13px}
+  .mode a{color:var(--ink-2);text-decoration:none}
+  .mode a.on{color:var(--ink);font-weight:600}
+
+  .ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:24px 0 14px}
+  .chip{font-size:12.5px;padding:5px 12px;border:1px solid var(--line);border-radius:1px;background:#fff;color:var(--ink-2);cursor:pointer;font-family:inherit}
+  .chip.on{background:var(--bar);color:#fff;border-color:var(--bar)}
+  .chip:hover{border-color:var(--bar)}
+  .ref{margin-left:auto;font-size:12.5px;color:var(--ink-2)}
+  .ref b{color:var(--ink);font-weight:600}
+  button.gen{margin-left:10px;font-size:13px;letter-spacing:.08em;padding:7px 22px;border:none;border-radius:1px;background:var(--bar);color:#fff;cursor:pointer}
+  button.gen:hover{opacity:.85}
+
+  .poem-title{font-family:"Noto Serif SC",serif;font-size:20px;letter-spacing:.32em;margin:6px 0 4px}
+  .poem-title span{font-family:var(--mono);font-size:11px;color:var(--ink-2);letter-spacing:.06em;margin-left:14px}
+
+  .line{display:flex;gap:20px;align-items:baseline;padding:11px 2px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .14s;position:relative}
+  .line:hover{background:rgba(20,20,20,.025)}
+  .no{font-size:11.5px;color:var(--ink-2);font-family:var(--mono);width:26px;flex:none}
+  .chars{font-family:"Noto Serif SC",serif;font-size:27px;letter-spacing:.44em;line-height:1.9}
+  .rhyme{font-size:11px;color:var(--ink-2);font-family:var(--mono);margin-left:.5em;letter-spacing:0;display:inline-block;min-width:2.6em}
+  .bad{color:var(--bad);text-decoration:underline wavy var(--bad) 1px;text-underline-offset:.3em}
+  .cursor{display:inline-block;width:1.15em;height:1px;background:var(--ink);vertical-align:-.24em;animation:blink 1.1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .lbl{display:none;position:absolute;right:6px;font-size:11px;color:var(--ink-2);font-family:var(--mono)}
+  .line:hover .lbl{display:block}
+
+  .suggest{display:none;margin:6px 0 16px 46px;background:#F2F2EC;border-left:3px solid var(--bar);padding:11px 18px;font-size:22px;font-family:"Noto Serif SC",serif;letter-spacing:.2em}
+  .suggest.show{display:block}
+  .suggest .c{cursor:pointer;padding-right:24px}
+  .suggest .c:hover{color:var(--bar)}
+  .suggest .tag{font-size:10.5px;font-family:var(--mono);color:var(--ink-2);letter-spacing:.03em;margin-left:8px}
+
+  .check{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-2);font-family:var(--mono);display:flex;gap:26px;flex-wrap:wrap;letter-spacing:.02em}
+  .check b{color:var(--ink);font-weight:600}
+  .check .warn{color:var(--bad)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <a class="back" href="index.html">← back to prototypes</a>
+
+  <header>
+    <div class="brand">斟韵<small>VERSE·CUR</small></div>
+    <div class="path">qiuyu / qijue / pingshui</div>
+    <nav class="mode"><a href="#" class="on">唐诗</a><a href="#">宋词</a><a href="#">现代诗</a></nav>
+  </header>
+
+  <div class="ctl">
+    <span class="chip on" onclick="pickStyle(this)">李白 · 豪放</span>
+    <span class="chip" onclick="pickStyle(this)">杜甫 · 沉郁</span>
+    <span class="chip" onclick="pickStyle(this)">王维 · 空灵</span>
+    <span class="ref" id="ref">参考：<b>《山居秋暝》</b> · 王维</span>
+    <button class="gen" onclick="genPoem()">生成整首草稿</button>
+  </div>
+
+  <div class="poem-title">《秋 雨》<span>七绝 · 平水韵 · 尤</span></div>
+
+  <div class="line" onclick="togglePanel('s2')">
+    <span class="no">01</span>
+    <span class="chars">暮雨敲窗入客舟</span><span class="rhyme">[尤]</span><span class="lbl">rewrite</span>
+  </div>
+  <div class="line" onclick="togglePanel('s2')">
+    <span class="no">02</span>
+    <span class="chars" id="l2">孤灯照壁<span class="cursor"></span></span><span class="rhyme">[—]</span><span class="lbl">c</span>
+  </div>
+  <div class="suggest show" id="s2">
+    <span class="c" onclick="pick('l2','影悠悠')">影悠悠</span>
+    <span class="c" onclick="pick('l2','岁华流')">岁华流</span>
+    <span class="c" onclick="pick('l2','梦难收')">梦难收</span>
+    <span class="tag">3 candidates · 均合尤韵</span>
+  </div>
+  <div class="line">
+    <span class="no">03</span>
+    <span class="chars">秋心已共梧桐老</span><span class="lbl">rewrite</span>
+  </div>
+  <div class="line" onclick="togglePanel('s4')">
+    <span class="no">04</span>
+    <span class="chars">一夜西风万木<b class="bad" id="bad">寒</b></span><span class="rhyme" style="color:var(--bad)">[出韵]</span><span class="lbl">fix</span>
+  </div>
+  <div class="suggest" id="s4">
+    <span class="c" onclick="pick('bad','愁')">愁</span>
+    <span class="c" onclick="pick('bad','洲')">洲</span>
+    <span class="c" onclick="pick('bad','流')">流</span>
+    <span class="tag">rhyme chars · 十四寒→尤</span>
+  </div>
+
+  <div class="check">
+    <span>rhyme: 01 舟 · 02 悠 · 04 <b>愁</b></span>
+    <span>book: 平水韵 / 下平十一尤</span>
+    <span class="warn">「寒」出韵 (寒属上平十四寒)</span>
+    <span>pattern: 首句入韵 · 仄起平收</span>
+  </div>
+</div>
+
+<script>
+  function togglePanel(id){
+    document.querySelectorAll('.suggest').forEach(p=>p.classList.remove('show'));
+    document.getElementById(id).classList.add('show');
+  }
+  function pick(id,word){
+    if(id==='bad'){
+      const b=document.getElementById('bad');
+      b.outerHTML='<b>'+word+'</b>';
+    } else {
+      document.getElementById(id).innerHTML=word+'<span class="rhyme">[尤]</span>';
+    }
+    document.querySelectorAll('.suggest').forEach(p=>p.classList.remove('show'));
+  }
+  function genPoem(){
+    const ls=document.querySelectorAll('.line');
+    ls.forEach((l,i)=>{ l.style.opacity=0; l.style.transition='opacity .4s '+(i*.35)+'s'; setTimeout(()=>l.style.opacity=1,40); });
+  }
+  const REFS={
+    '李白 · 豪放':['《将进酒》','李白'],
+    '杜甫 · 沉郁':['《登高》','杜甫'],
+    '王维 · 空灵':['《山居秋暝》','王维']
+  };
+  function pickStyle(btn){
+    document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+    btn.classList.add('on');
+    const r=REFS[btn.textContent.trim()];
+    if(r) document.getElementById('ref').innerHTML='参考：<b>'+r[0]+'</b> · '+r[1];
+  }
+</script>
+</body>
+</html>

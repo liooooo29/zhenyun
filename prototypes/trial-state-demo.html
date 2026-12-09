@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>试稿概念 demo v2 · 斟韵</title>
+<!--
+  试稿概念 demo v2 —— 试稿零新装（概念演示，不进产品代码）
+  v1 的病：为试稿发明了第三套话术（试稿带「落成 n/3 · 凭性情择一留下」、判词行灰字注解）。
+  v2 的规矩：三稿＝三场完整生成轮流上同一台，全走既定形态语言，一字不另造：
+    写作中＝流程条（flowStages 同一注：构思中·已想 n 字 / 第 k/n 句 / 合韵「X」部）
+    落成＝「本次写法详情」照旧（兴法验判耗量）
+    判词行照旧（判可见故可纠）＋出口动词 [用这稿][回原稿]（三稿就是换体裁）
+    导航位徽标只用 ●/✓（计数即徽标）；「试稿带」整行不存在
+    生成簇：生成整首草稿＝重写当前位；三种都试＝重发三稿（写作中禁用）
+  B 概念（试稿带换读键）随试稿带一起取消——换读键只剩导航位（A）或读稿间（C）。
+  配色/字号取自 styles/themes.css + app/globals.css 默认纸墨主题。
+-->
+<style>
+  /* —— 纸墨令牌（产品默认主题）—— */
+  :root{
+    --paper:#f5f1e4; --paper-2:#efe9d8; --ink:#221a12; --ink-2:#5a4e3e;
+    --accent:#9e2b25; --accent-2:#7a5c3e; --line:#d8cdb5; --bad:#a63a2e;
+    --shadow-ink:color-mix(in srgb,var(--ink) 22%,transparent);
+    --font-poem:"Noto Serif CJK SC","Noto Serif SC","Songti SC","STSong",serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:transparent}
+  body{font-family:var(--font-poem);color:var(--ink)}
+
+  /* —— demo 操作条（线程主题色，与产品纸面无关）—— */
+  .demo-bar{
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+    background:var(--card,#1e1e1e);color:var(--foreground,#eee);
+    border:1px solid var(--border,#3a3a3a);border-radius:var(--radius,8px);
+    padding:10px 14px;margin-bottom:10px;font-size:12px;letter-spacing:.08em;
+  }
+  .demo-bar .seg{display:flex;gap:6px;margin-left:auto}
+  .demo-bar button{
+    font:inherit;letter-spacing:.1em;padding:6px 12px;border-radius:4px;cursor:pointer;
+    border:1px solid var(--border,#3a3a3a);background:transparent;color:inherit;
+  }
+  .demo-bar button.on{background:var(--primary,#6c63ff);border-color:transparent;color:var(--primary-foreground,#fff)}
+  .demo-bar .hint{opacity:.62}
+
+  /* —— 产品舞台：一张纸（自配底色的内容盒）—— */
+  .stage{
+    background:var(--paper);color:var(--ink);border-radius:var(--radius,8px);
+    padding:18px 22px 26px;box-shadow:0 10px 30px color-mix(in srgb,var(--shadow-ink) 80%,transparent);
+    position:relative;overflow:hidden;
+  }
+  .doc{max-width:880px;margin:0 auto}
+
+  /* —— 题签：大标题 + 副题 + 体裁导航 —— */
+  .title-input{
+    font-family:var(--font-poem);font-size:38px;letter-spacing:.12em;line-height:1.25;
+    color:var(--ink);margin:2px 0 0;font-weight:400;
+  }
+  .meta-sub{font-size:15px;color:var(--ink-2);letter-spacing:.28em;margin-top:8px}
+  .mode{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:16px;align-items:baseline}
+  .mode button{
+    font-family:var(--font-poem);font-size:15px;color:var(--ink-2);letter-spacing:.14em;
+    padding:6px 4px;border:none;border-bottom:1px solid transparent;background:none;cursor:pointer;
+  }
+  .mode button.on{color:var(--ink);border-bottom-color:var(--ink)}
+  .mode button:hover{color:var(--ink)}
+  .mode button:disabled{opacity:.38;cursor:default}
+  .navsub{font-size:12px;letter-spacing:.12em;color:var(--accent-2);margin-left:.45em}
+  /* 导航位徽标：只用 ●/✓（计数即徽标，不另造状态话术） */
+  .sdot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-left:.6em;vertical-align:.12em;animation:pulse 1.1s ease-in-out infinite}
+  .sdone{color:var(--accent);margin-left:.6em;font-size:13px;vertical-align:.06em}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+  .sub-ctl{margin-left:2px}
+
+  /* —— 控制条 —— */
+  .ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 16px;opacity:.92}
+  .ctl .input-ink{
+    flex:1 1 14rem;min-width:0;font-family:var(--font-poem);font-size:15px;line-height:1.7;letter-spacing:.05em;
+    background:transparent;border:none;border-bottom:1px solid var(--line);border-radius:0;color:var(--ink);
+    padding:5px 2px;resize:none;overflow:hidden;
+  }
+  .chip-paper{
+    font-family:var(--font-poem);font-size:13px;letter-spacing:.1em;padding:6px 14px;
+    border:1px solid var(--line);border-radius:2px;color:var(--ink-2);background:transparent;cursor:pointer;
+    transition:border-color .15s,color .15s,background-color .15s;
+  }
+  .chip-paper:hover{border-color:var(--ink);color:var(--ink)}
+  .chip-paper.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  .chip-paper:disabled{opacity:.45;cursor:default}
+  .btn-stamp{
+    font-family:var(--font-poem);font-size:14px;letter-spacing:.18em;padding:8px 20px;
+    background:var(--accent);color:#fbf7ec;border:none;border-radius:2px;cursor:pointer;
+    box-shadow:2px 3px 0 var(--shadow-ink);transition:transform .12s,box-shadow .12s,background-color .15s;
+  }
+  .btn-stamp:hover:not(:disabled){background:color-mix(in srgb,var(--accent) 86%,#000)}
+  .btn-stamp:active:not(:disabled){transform:translate(2px,3px);box-shadow:0 0 0 transparent}
+  .btn-stamp:disabled{opacity:.38;cursor:not-allowed;box-shadow:none}
+  .mode-link{
+    font-family:var(--font-poem);font-size:13px;letter-spacing:.14em;color:var(--ink-2);
+    padding:6px 8px;background:none;border:none;border-bottom:1px solid transparent;cursor:pointer;
+  }
+  .mode-link:hover{color:var(--ink)}
+  .ctx{cursor:default}
+
+  /* —— 生成流程条（兴·收意→法·荐法→篇·落笔→验·校韵）：与 FlowStrip 同形同注 —— */
+  .flow{
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 20px;
+    border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent);
+    padding-top:10px;margin-top:24px;font-size:12px;
+  }
+  .flow .st{display:flex;align-items:baseline;gap:6px;min-width:0}
+  .flow .lb{letter-spacing:.16em;color:var(--accent);flex:none}
+  .flow .d{display:inline-block;width:6px;height:6px;flex:none}
+  .flow .d.done{background:var(--accent)}
+  .flow .d.active{background:var(--accent);animation:pulse 1.1s ease-in-out infinite}
+  .flow .d.failed{background:var(--bad)}
+  .flow .d.pending{border:1px solid var(--line)}
+  .flow .nt{opacity:.8;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:36ch}
+  .flow-act{display:flex;justify-content:flex-end;margin-top:2px}
+  /* 写法详情卡 */
+  .det{
+    border:1px solid color-mix(in srgb,var(--line) 70%,transparent);border-radius:3px;
+    padding:8px 12px;font-size:12px;margin-top:4px;animation:poemIn .25s ease;
+  }
+  .det dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0}
+  .det dt{letter-spacing:.16em;color:var(--accent)}
+  .det dd{margin:0;opacity:.8}
+  @keyframes poemIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  /* —— 判词导语（判可见故可纠）＋ 试稿出口动词 —— */
+  .lead{margin:14px 0 18px;font-family:var(--font-poem);font-size:15px;letter-spacing:.14em;color:var(--ink-2)}
+  .lead b{color:var(--ink);font-weight:600}
+
+  /* —— 落纸页（唯一读稿台）—— */
+  .canvas{margin:6px 0 0}
+  .poem-line{display:flex;align-items:baseline;gap:16px;padding:13px 8px}
+  .line-no{flex:none;width:18px;font-size:12px;color:var(--accent-2);letter-spacing:.2em}
+  .line-chars{font-size:26px;letter-spacing:.5em;line-height:1.8;color:var(--ink);font-family:var(--font-poem)}
+  .line-chars.free{letter-spacing:.12em;font-size:20px}
+  .caret{display:inline-block;width:3px;height:1.05em;background:var(--accent);vertical-align:-.15em;margin-left:.15em;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .check-strip{
+    margin-top:34px;padding-top:18px;border-top:1px solid var(--line);
+    font-size:13px;color:var(--ink-2);letter-spacing:.12em;display:flex;flex-wrap:wrap;gap:6px 18px;
+  }
+  .rhyme-dot{display:inline-block;width:7px;height:7px;background:var(--accent);margin-left:.32em;vertical-align:.12em;box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 25%,transparent)}
+
+  /* —— C 概念：读稿间（画布之上的专注读稿层）—— */
+  .dim{opacity:.32;filter:saturate(.7)}
+  .reading-room{
+    position:absolute;inset:0;background:color-mix(in srgb,var(--paper) 94%,#000 6%);
+    display:flex;flex-direction:column;padding:22px 26px;
+  }
+  .rr-pager{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+  .rr-poem{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:18px 0}
+  .rr-poem .l{font-family:var(--font-poem);font-size:27px;letter-spacing:.42em;line-height:2}
+  .rr-poem .l.free{letter-spacing:.12em;font-size:21px}
+  .rr-title{font-family:var(--font-poem);font-size:22px;letter-spacing:.18em;margin-bottom:14px}
+  .rr-acts{display:flex;justify-content:center;gap:12px;padding-top:8px}
+  .rr-note{text-align:center;font-size:11px;letter-spacing:.22em;color:var(--ink-2);opacity:.75;padding-top:12px}
+
+  /* —— toast —— */
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(8px);
+    background:var(--ink);color:var(--paper);font-size:13px;letter-spacing:.12em;
+    padding:10px 18px;border-radius:3px;opacity:0;pointer-events:none;transition:all .25s ease;z-index:9;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @media (max-width:640px){
+    .title-input{font-size:30px}
+    .line-chars{font-size:22px;letter-spacing:.38em}
+    .line-chars.free{font-size:18px}
+    .rr-poem .l{font-size:21px;letter-spacing:.3em}
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-bar">
+  <span>试稿概念 demo v2 · 试稿零新装</span>
+  <span class="hint">A/C 切着看 · 点导航换稿 · 用这稿 / 回原稿可按</span>
+  <span class="seg">
+    <button data-c="A" class="on">A 试稿进导航位</button>
+    <button data-c="C">C 读稿间</button>
+    <button data-replay="1">重放</button>
+  </span>
+</div>
+
+<div class="stage"><div class="doc" id="app"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ═══ 演示数据：同题三体裁（题「春日江边送别」）+ 试稿前原稿 ═══
+   注文一律取自产品既有口径（stages.ts / AppShell）：构思中·已想 n 字 / 第 k/n 句 /
+   合韵「X」部 / 现代诗 · 不校韵 / 未判定 · 暂按现体裁 / 量·用量拼法 */
+const SUBJ = '春日江边送别 · 江边折柳，目送孤帆，要有风';
+const XING = SUBJ.slice(0, 12) + '…';
+const FA = '宜沉郁 · 师法《春望》· 杜甫 ← 按体裁与主题就近荐出';
+const USAGE = {
+  shi: '入 1.2k · 出 386 · 思考 ≈2.1k · $0.04',
+  ci: '入 1.2k · 出 402 · 思考 ≈2.3k · $0.05',
+  modern: '入 1.3k · 出 421 · 思考 ≈1.8k · $0.04',
+};
+
+const DRAFTS = [
+  {
+    key:'shi', nav:'唐诗', sub:'七绝', formLabel:'七绝', form:'唐诗 · 七绝', title:'春日江边送别',
+    lines:['春江潮急送行迟','岸柳千丝绾别离','一笛东风花似雪','孤帆渐入碧云时'],
+    free:false, group:'四支', usage:USAGE.shi,
+    tThink:1200, lineGap:900, endSec:4,
+  },
+  {
+    key:'ci', nav:'宋词', sub:'如梦令', formLabel:'如梦令', form:'宋词 · 如梦令', title:'江边送别',
+    lines:['昨夜江头风骤','吹得一堤花瘦','折柳赠行人','帆影渐随春溜','知否','知否','潮比离愁还厚'],
+    free:false, group:'第三部', usage:USAGE.ci,
+    tThink:0, lineGap:0, preDone:true, endSec:6,
+  },
+  {
+    key:'modern', nav:'现代诗', sub:'', formLabel:'现代诗', form:'现代诗', title:'春日江边送别',
+    lines:['江水把春天往下游送','你站在岸上','像一枚迟迟不肯落下的柳叶','船开了','汽笛把一句「保重」压得很低','我挥手，风把手指吹得生疼','后来整条江','都替你流到了远方'],
+    free:true, usage:USAGE.modern,
+    tThink:5200, lineGap:780, endSec:11,
+  },
+];
+const ORIG = {
+  form:'唐诗 · 七绝', formLabel:'七绝', title:'灯下',
+  lines:['巷深灯火瘦','归步踏霜轻','忽忆慈亲语','窗前月正明'], free:false,
+  rhyme:'校韵 · 用韵「八庚」· 韵脚 轻 · 明 合韵',
+};
+
+/* ═══ 状态 ═══ */
+let T0 = performance.now();
+let concept = 'A';                 // A 导航位 / C 读稿间（B 已随试稿带取消）
+let active = 0;                    // 当前读的稿位
+let exit = null;                   // null | 'adopted' | 'reverted'
+let adopted = null;                // 留用的稿
+let detailsOpen = false;           // 「本次写法详情」展开（每稿一份，随换稿换内容）
+
+const landed = (d, now) => d.preDone ? d.lines.length
+  : Math.max(0, Math.min(d.lines.length, Math.floor((now - T0 - d.tThink) / d.lineGap) + ((now - T0) >= d.tThink ? 1 : 0)));
+const doneOf = (d, now) => landed(d, now) >= d.lines.length;
+const thinkOf = (d, now) => d.preDone ? 0 : Math.floor((now - T0) / 22); // 演示用估算字（单调涨）
+const clockText = (sec) => Math.floor(sec / 60) + ':' + String(Math.floor(sec % 60)).padStart(2, '0');
+
+/* ═══ 流程条注文：flowStages 同一口径（单一决策，此处为演示复刻）═══ */
+function pianNote(d, now) {
+  const done = doneOf(d, now);
+  const ck = clockText(done ? d.endSec : (now - T0) / 1000);
+  if (done) return `${d.lines.length}/${d.lines.length} 句 · ${ck}`;
+  const k = landed(d, now), t = thinkOf(d, now);
+  if (k === 0 && t > 0) return `构思中 · 已想 ${t} 字 · ${ck}`;
+  return `第 ${Math.min(k + 1, d.lines.length)}/${d.lines.length} 句 · ${ck}`;
+}
+function yanStep(d, now) {
+  if (d.free) return { state: 'done', note: '现代诗 · 不校韵' };
+  if (!doneOf(d, now)) return { state: 'pending', note: '—' };
+  if ((now - T0) / 1000 < d.endSec + 0.9) return { state: 'active', note: '校韵中' };
+  return { state: 'done', note: `合韵「${d.group}」部` };
+}
+function flowSteps(d, now) {
+  const yan = yanStep(d, now);
+  return [
+    { label: '兴·收意', state: 'done', note: XING },
+    { label: '法·荐法', state: 'done', note: FA },
+    { label: '篇·落笔', state: doneOf(d, now) ? 'done' : 'active', note: pianNote(d, now) },
+    { label: '验·校韵', state: yan.state, note: yan.note },
+  ];
+}
+
+/* ═══ 渲染 ═══ */
+const $ = (s) => document.querySelector(s);
+const esc = (t) => t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+function navHTML(now) {
+  // A：导航位挂 ●/✓ 徽标（计数即徽标）；试稿结束＝回到常规体裁导航
+  return `<nav class="mode" aria-label="体裁导航">` + DRAFTS.map((d, i) => {
+    const on = (!exit && i === active) ? 'on' : '';
+    const mark = exit ? '' : doneOf(d, now)
+      ? `<span class="sdone" title="得稿">✓</span>`
+      : `<span class="sdot" title="写作中"></span>`;
+    return `<button data-nav="${i}" class="${on}" title="${exit ? '常规：换稿纸形（demo 不演）' : '换读这稿（不改稿纸形）'}">
+      ${d.nav}${d.sub ? `<span class="navsub">${d.sub}</span>` : ''}${mark}</button>`;
+  }).join('') + `
+    <span class="sub-ctl"><button class="chip-paper ctx" style="padding:5px 12px" title="demo 上下文：试稿中点细分＝当前位按新细分重写">${
+      exit ? '细分体裁 ▾' : (DRAFTS[active].sub ? DRAFTS[active].sub + ' ▾' : '细分体裁 ▾')
+    }</button></span>
+  </nav>`;
+}
+
+function ctlHTML(now) {
+  const anyWriting = !exit && DRAFTS.some((d) => !doneOf(d, now));
+  return `<div class="ctl">
+    <div class="input-ink ctx" title="demo 上下文">${SUBJ}</div>
+    <span style="display:flex;gap:8px;align-items:center">
+      <button class="mode-link ctx">换</button>
+      <button class="mode-link ctx">直抒胸臆</button>
+      <button class="chip-paper ctx">更多 ▾</button>
+      <button class="chip-paper" data-act="rethree" ${anyWriting ? 'disabled' : ''} title="${anyWriting ? '三稿已在写' : '重新三试 · 三稿重发'}">三种都试</button>
+      <button class="btn-stamp" data-act="regen" title="＝以当前位体裁重写这一稿（只重写一稿）">生成整首草稿</button>
+    </span>
+  </div>`;
+}
+
+/* 流程条（＋落成后的「本次写法详情」）：当前稿走完整生成口径 */
+function flowHTML(d, now) {
+  const steps = flowSteps(d, now);
+  const body = `<div class="flow">` + steps.map((s) => `
+    <span class="st">
+      <span class="lb">${s.label}</span>
+      <i class="d ${s.state}" aria-hidden></i>
+      <span class="nt" title="${esc(s.note)}">${esc(s.note)}</span>
+    </span>`).join('') + `</div>`;
+  const done = doneOf(d, now);
+  const act = done ? `<div class="flow-act">
+      <button class="mode-link" style="font-size:12px;opacity:.8" data-act="details" aria-expanded="${detailsOpen}">本次写法详情${detailsOpen ? ' ▴' : ' ▾'}</button>
+    </div>` : '';
+  const card = (done && detailsOpen) ? `<div class="det"><dl>
+      ${steps.map((s) => `<dt>${s.label}</dt><dd>${esc(s.note)}</dd>`).join('')}
+      <dt>判·依据</dt><dd>未判定 · 暂按现体裁</dd>
+      <dt>耗·用时</dt><dd>${clockText(d.endSec)}</dd>
+      <dt>量·用量</dt><dd>${d.usage}</dd>
+    </dl></div>` : '';
+  return body + act + card;
+}
+
+function leadHTML(d, now) {
+  // 判词行照旧（判可见故可纠）：模板＝此想宜作{formLabel}，宜{style}，师法《{ref}》· {author}。
+  const normal = `此想宜作<b>${d.formLabel}</b>，宜<b>沉郁</b>，师法《<b>春望</b>》· 杜甫。`;
+  if (exit) return `<div class="lead">${normal}
+    <button class="mode-link" data-act="swap">换体裁</button></div>`;
+  const canAdopt = doneOf(DRAFTS[active], now);
+  return `<div class="lead">${normal}
+    <button class="btn-stamp" style="font-size:12px;padding:5px 14px;margin-left:8px" data-act="adopt" ${canAdopt ? '' : 'disabled'} title="${canAdopt ? '原样收下这稿（不再生成），其余随收走' : '这稿还在写'}">用这稿</button>
+    <button class="mode-link" data-act="revert" title="回到试稿前那稿（三稿不留用）">回原稿</button>
+  </div>`;
+}
+
+function canvasHTML(d, now, stream) {
+  const k = stream ? landed(d, now) : d.lines.length;
+  const rows = d.lines.slice(0, k).map((l, i) => `
+    <div class="poem-line"><span class="line-no">${i + 1}</span><span class="line-chars ${d.free ? 'free' : ''}">${esc(l)}</span></div>`).join('');
+  const caret = (stream && k < d.lines.length) ? `
+    <div class="poem-line"><span class="line-no">${k + 1}</span><span class="line-chars ${d.free ? 'free' : ''}"><span class="caret"></span></span></div>` : '';
+  return `<div class="canvas">
+    <div class="title-input" style="font-size:30px">《${esc(d.title)}》</div>
+    <div class="meta-sub">${d.form}</div>
+    <div style="height:10px"></div>
+    ${rows}${caret}
+    <div class="check-strip"><span>${d.rhyme ?? '校韵 · ' + (d.free ? '现代诗不拘韵' : `用韵「${d.group}」· 合韵`)}</span><span>韵脚印：<i class="rhyme-dot"></i> 韵位已标</span></div>
+  </div>`;
+}
+
+function appA(now) {
+  const d = exit === 'adopted' ? adopted : exit === 'reverted' ? ORIG : DRAFTS[active];
+  const stream = !exit && !doneOf(DRAFTS[active], now);
+  // 试稿结束＝回常规形态；revert 后无生成痕迹（gen.reset 口径），adopt 后留所选稿的流程条
+  const flow = exit === 'reverted' ? '' : flowHTML(exit === 'adopted' ? adopted : DRAFTS[active], now);
+  return `
+    <div class="title-input">春日江边送别</div>
+    <div class="meta-sub">心有所想 · 江边折柳，目送孤帆</div>
+    ${navHTML(now)}
+    ${ctlHTML(now)}
+    ${flow}
+    ${leadHTML(d, now)}
+    ${canvasHTML(d, now, stream)}`;
+}
+
+function appC(now) {
+  const d = exit === 'adopted' ? adopted : exit === 'reverted' ? ORIG : DRAFTS[active];
+  const stream = !exit && !doneOf(DRAFTS[active], now);
+  if (exit) return appA(now); // 收摊后回编辑台常规态
+  return `
+    <div class="dim">
+      <div class="title-input">春日江边送别</div>
+      <div class="meta-sub">心有所想 · 江边折柳，目送孤帆</div>
+      ${navHTML(now)}
+      ${ctlHTML(now)}
+      ${canvasHTML(ORIG, now, false)}
+    </div>
+    <div class="reading-room">
+      <div class="rr-pager">` + DRAFTS.map((dd, i) =>
+        `<button class="chip-paper ${i === active ? 'on' : ''}" data-nav="${i}">${dd.sub || dd.nav} ${doneOf(dd, now) ? '✓' : '<i class="sdot" style="margin-left:0"></i>'}</button>`).join('') + `
+      </div>
+      <div class="rr-poem">
+        <div class="rr-title">《${esc(d.title)}》<span class="navsub">${d.form}</span></div>
+        ${d.lines.slice(0, stream ? landed(d, now) : d.lines.length).map((l) => `<div class="l ${d.free ? 'free' : ''}">${esc(l)}</div>`).join('')}
+      </div>
+      <div class="rr-acts">
+        <button class="btn-stamp" data-act="adopt" ${doneOf(DRAFTS[active], now) ? '' : 'disabled'}>用这稿</button>
+        <button class="mode-link" data-act="revert">回原稿</button>
+      </div>
+      <div class="rr-note">读稿间：全屏细读 · 流程条与写法详情在编辑台（换读回台即见）</div>
+    </div>`;
+}
+
+function render() {
+  const now = performance.now();
+  $('#app').innerHTML = concept === 'C' ? appC(now) : appA(now);
+  document.querySelectorAll('.demo-bar .seg button[data-c]').forEach((b) => b.classList.toggle('on', b.dataset.c === concept));
+  wire();
+}
+
+/* ═══ 交互 ═══ */
+let toastTimer = 0;
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+function replay() {
+  T0 = performance.now();
+  active = 0; exit = null; adopted = null; detailsOpen = false;
+  toast('重发三稿 · 时间线从头走');
+  render();
+}
+
+function wire() {
+  document.querySelectorAll('#app [data-nav]').forEach((b) => b.onclick = () => {
+    if (exit) { toast('常规体裁导航：换稿纸形（demo 不演）'); return; }
+    active = +b.dataset.nav;
+    render();
+  });
+  document.querySelectorAll('#app [data-act]').forEach((b) => b.onclick = () => {
+    const a = b.dataset.act;
+    if (a === 'adopt') {
+      adopted = { ...DRAFTS[active] };
+      exit = 'adopted';
+      toast('已留用这稿（原样收下，未再生成）· 其余两稿随收走（近作已存档）');
+    } else if (a === 'revert') {
+      exit = 'reverted';
+      toast('已回到试稿前的原稿 · 三稿未留用（近作已存档）');
+    } else if (a === 'replay') {
+      replay(); return;
+    } else if (a === 'details') {
+      detailsOpen = !detailsOpen;
+    } else if (a === 'regen') {
+      toast('＝以当前位体裁重写这一稿（只重写一稿）');
+    } else if (a === 'rethree') {
+      replay(); return;
+    } else if (a === 'swap') {
+      toast('常规：换体裁＝点选体裁一键重写');
+    }
+    render();
+  });
+  document.querySelectorAll('.sub-ctl button').forEach((b) => b.onclick = () =>
+    toast(exit ? 'demo 上下文：收摊后＝常规细分体裁' : '试稿中：点细分＝当前位按新细分重写'));
+}
+
+document.querySelectorAll('.demo-bar .seg button').forEach((b) => b.onclick = () => {
+  if (b.dataset.replay) { replay(); return; }
+  concept = b.dataset.c;
+  render();
+});
+
+/* ═══ 时间线：落句/徽标走针 ═══
+   整帧重绘只随状态变化（换稿/收摊/落句/详情开合）；纯走针（计时·想字数）轻更文本。 */
+let lastSig = '';
+const sigOf = (now) => [concept, active, exit, detailsOpen, ...DRAFTS.map((d) => landed(d, now)), ...DRAFTS.map((d) => yanStep(d, now).state)].join('|');
+function tick() {
+  const now = performance.now();
+  const s = sigOf(now);
+  if (s !== lastSig) { lastSig = s; render(); return; }
+  // 轻更：流程条「篇」注的走针（写作中的当前稿才有走针文本）
+  const d = exit ? null : DRAFTS[active];
+  if (d && !doneOf(d, now)) {
+    const nts = document.querySelectorAll('#app .flow .nt');
+    if (nts[2]) nts[2].textContent = pianNote(d, now);
+    if (nts[2]) nts[2].title = pianNote(d, now);
+    if (thinkOf(d, now) > 0 && landed(d, now) === 0 && nts[2]) { /* 构思中注已含走针 */ }
+  }
+}
+lastSig = sigOf(performance.now());
+render();
+setInterval(tick, 400);
+</script>
+</body>
+</html>

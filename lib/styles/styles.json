@@ -1,0 +1,280 @@
+{
+  "styles": [
+    {
+      "id": "libai",
+      "name": "李白 · 豪放飘逸",
+      "form": [
+        "shi"
+      ],
+      "refs": [
+        "jijinjiu",
+        "jingyesi"
+      ],
+      "points": [
+        "想象奇崛、句式奔放不拘",
+        "喜用大江大河、明月、剑与酒意象",
+        "善用夸张与急转"
+      ],
+      "poet": "李白",
+      "styleId": "haofang"
+    },
+    {
+      "id": "dufu",
+      "name": "杜甫 · 沉郁顿挫",
+      "form": [
+        "shi"
+      ],
+      "refs": [
+        "denggao",
+        "chunwang"
+      ],
+      "points": [
+        "情感沉郁、对仗工稳",
+        "家国之思、山河意象",
+        "炼字精准、叙事中见情"
+      ],
+      "poet": "杜甫",
+      "styleId": "chenyu"
+    },
+    {
+      "id": "wangwei",
+      "name": "王维 · 空灵山水",
+      "form": [
+        "shi"
+      ],
+      "refs": [
+        "shanjv",
+        "luzhai"
+      ],
+      "points": [
+        "诗中有画、空寂之境",
+        "自然白描、禅意入诗",
+        "声色静动对照"
+      ],
+      "poet": "王维",
+      "styleId": "kongling"
+    },
+    {
+      "id": "wangchangling",
+      "name": "王昌龄 · 苍茫边塞",
+      "form": [
+        "shi"
+      ],
+      "refs": [
+        "chusai"
+      ],
+      "points": [
+        "边塞风物、苍凉阔远",
+        "戍边将士视角",
+        "七绝精工、余韵悠长"
+      ],
+      "poet": "王昌龄",
+      "styleId": "biansai"
+    },
+    {
+      "id": "dumu",
+      "name": "杜牧 · 清丽隽永",
+      "form": [
+        "shi"
+      ],
+      "refs": [
+        "shanxing",
+        "poqinh"
+      ],
+      "points": [
+        "意象清丽、语言明快",
+        "咏史怀古善转折",
+        "声色动人而意蕴深"
+      ],
+      "poet": "杜牧",
+      "styleId": "qingli"
+    },
+    {
+      "id": "baijuyi",
+      "name": "白居易 · 平易质朴",
+      "form": [
+        "shi"
+      ],
+      "refs": [
+        "guyuan"
+      ],
+      "points": [
+        "语言平易、老妪能解",
+        "以物起兴、情真意切",
+        "比兴寄托自然"
+      ],
+      "poet": "白居易",
+      "styleId": "pingyi"
+    },
+    {
+      "id": "sushi",
+      "name": "苏轼 · 旷达疏朗",
+      "form": [
+        "ci"
+      ],
+      "refs": [
+        "shuidiaogetou"
+      ],
+      "points": [
+        "超然物外、旷达自适",
+        "哲思入词、境界开阔",
+        "豪放中有理趣"
+      ],
+      "poet": "苏轼",
+      "styleId": "kuangda"
+    },
+    {
+      "id": "liqingzhao",
+      "name": "李清照 · 婉约清丽",
+      "form": [
+        "ci"
+      ],
+      "refs": [
+        "rumengling"
+      ],
+      "points": [
+        "家常语写深愁、细腻婉转",
+        "白描传神、音律考究",
+        "女性视角的轻灵"
+      ],
+      "poet": "李清照",
+      "styleId": "wanyue"
+    },
+    {
+      "id": "xinqiji",
+      "name": "辛弃疾 · 豪放雄健",
+      "form": [
+        "ci"
+      ],
+      "refs": [
+        "pozhenzi"
+      ],
+      "points": [
+        "豪气干云、金戈铁马",
+        "用典入词、纵横恣肆",
+        "报国之志贯穿"
+      ],
+      "poet": "辛弃疾",
+      "styleId": "haofang"
+    },
+    {
+      "id": "liuyong",
+      "name": "柳永 · 缠绵悱恻",
+      "form": [
+        "ci"
+      ],
+      "refs": [
+        "yulinlin"
+      ],
+      "points": [
+        "长调铺叙、情景交融",
+        "离愁别绪、市井风物",
+        "平仄谐畅、宜于歌咏"
+      ],
+      "poet": "柳永",
+      "styleId": "chanmian"
+    },
+    {
+      "id": "yanshu",
+      "name": "晏殊 · 闲雅温润",
+      "form": [
+        "ci"
+      ],
+      "refs": [
+        "huanxisha"
+      ],
+      "points": [
+        "富贵闲雅、从容不迫",
+        "光阴之叹、理趣自然",
+        "语淡而味永"
+      ],
+      "poet": "晏殊",
+      "styleId": "xianya"
+    },
+    {
+      "id": "haizi",
+      "name": "海子 · 质朴热烈",
+      "form": [
+        "modern"
+      ],
+      "refs": [
+        "mianchao"
+      ],
+      "points": [
+        "口语化、天真热烈",
+        "麦地、太阳、远方意象",
+        "短句如刀、直击人心"
+      ],
+      "poet": "海子",
+      "styleId": "haofang"
+    },
+    {
+      "id": "beidao",
+      "name": "北岛 · 冷峻思辨",
+      "form": [
+        "modern"
+      ],
+      "refs": [
+        "huida"
+      ],
+      "points": [
+        "冷峻旁观、哲理思辨",
+        "意象尖锐、语言节制",
+        "时代感与个人抵抗"
+      ],
+      "poet": "北岛",
+      "styleId": "lengjun"
+    },
+    {
+      "id": "gucheng",
+      "name": "顾城 · 纯净童真",
+      "form": [
+        "modern"
+      ],
+      "refs": [
+        "yidai"
+      ],
+      "points": [
+        "孩童视角、纯净透明",
+        "自然意象再造",
+        "极短句承载幻想"
+      ],
+      "poet": "顾城",
+      "styleId": "qingli"
+    },
+    {
+      "id": "xuzhimo",
+      "name": "徐志摩 · 浪漫自由",
+      "form": [
+        "modern"
+      ],
+      "refs": [
+        "zaibie"
+      ],
+      "points": [
+        "音韵流动、自由舒展",
+        "柔情绵长、细腻感伤",
+        "中英意象混融"
+      ],
+      "poet": "徐志摩",
+      "styleId": "langman"
+    },
+    {
+      "id": "ximurong",
+      "name": "席慕蓉 · 温柔浅白",
+      "form": [
+        "modern"
+      ],
+      "refs": [
+        "kaihua"
+      ],
+      "points": [
+        "温柔倾诉、浅白见深",
+        "爱与等待主题",
+        "反复咏叹、节奏舒缓"
+      ],
+      "poet": "席慕蓉",
+      "styleId": "pingyi"
+    }
+  ]
+}

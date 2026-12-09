@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>斟韵 · 原型 04 朱丝栏稿纸</title>
+<style>
+  :root{
+    --paper:#F7F4E9;      /* 稿纸底 */
+    --ink:#26231C;
+    --ink-2:#6B6252;
+    --rule:#C2A88E;       /* 朱丝栏：赭红栏线（纸本身的纹理） */
+    --line:#D9CFBA;       /* 格线 */
+    --cell:#EFE9D9;
+    --cinnabar:#9E2B25;   /* 朱砂：只作批注/韵点 */
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--paper);color:var(--ink);font-family:"Noto Serif SC","Songti SC","STSong",serif}
+  body{background-image:radial-gradient(rgba(38,35,28,.025) 1px,transparent 1px);background-size:38px 38px;min-height:100vh}
+  .wrap{max-width:840px;margin:0 auto;padding:40px 28px 90px}
+
+  .back{display:inline-block;margin-bottom:22px;font-size:12.5px;color:var(--ink-2);letter-spacing:.22em;text-decoration:none;border-bottom:1px solid transparent}
+  .back:hover{color:var(--cinnabar);border-bottom-color:var(--cinnabar)}
+
+  header{display:flex;align-items:baseline;gap:20px;border-bottom:1px solid var(--line);padding-bottom:16px}
+  .brand{font-size:24px;letter-spacing:.36em}
+  .brand small{font-size:11px;color:var(--ink-2);letter-spacing:.26em;margin-left:12px}
+  .mode{margin-left:auto;display:flex;gap:14px;font-size:14px}
+  .mode a{color:var(--ink-2);text-decoration:none;letter-spacing:.14em;padding-bottom:3px;border-bottom:1px solid transparent}
+  .mode a.on{color:var(--ink);border-bottom-color:var(--ink)}
+  .mode a:hover{color:var(--ink)}
+
+  .ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:24px 0 30px}
+  .chip{font-size:13px;letter-spacing:.1em;padding:6px 14px;border:1px solid var(--line);border-radius:2px;background:transparent;color:var(--ink-2);cursor:pointer;font-family:inherit}
+  .chip.on{color:#FBF7EC;background:var(--ink);border-color:var(--ink)}
+  .chip:hover{border-color:var(--ink)}
+  .ref{margin-left:auto;font-size:13px;color:var(--ink-2)}
+  .ref b{color:var(--ink);font-weight:600}
+  button.gen{margin-left:14px;font-family:inherit;font-size:14px;letter-spacing:.18em;padding:8px 22px;background:var(--cinnabar);color:#FBF7EC;border:none;cursor:pointer;box-shadow:2px 3px 0 rgba(38,35,28,.22)}
+  button.gen:hover{background:#8C2620}
+
+  /* 稿纸本体：一字一宫格 */
+  .poem-title{font-size:18px;letter-spacing:.4em;margin:0 0 8px}
+  .poem-title span{font-size:12px;color:var(--ink-2);letter-spacing:.16em;margin-left:16px}
+  .grid{position:relative;padding-left:58px}
+  .line{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-bottom:16px;max-width:560px;position:relative}
+  .line .no{position:absolute;left:-58px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--ink-2);letter-spacing:.2em}
+  .line .no::after{content:"";display:block;width:26px;height:1px;background:var(--line);margin-top:5px}
+  .cell{height:54px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:25px;position:relative;cursor:pointer;transition:background .15s}
+  .cell:hover{background:var(--cell)}
+  .cell .rhyme{position:absolute;top:4px;right:6px;width:6px;height:6px;background:var(--cinnabar);box-shadow:0 0 0 1px rgba(158,43,37,.22)}
+  .cell.bad{color:var(--cinnabar);text-decoration:underline wavy var(--cinnabar) 1.5px;text-underline-offset:.2em}
+  .cursor{width:2px;height:24px;background:var(--cinnabar);animation:blink 1.1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  /* 格下便签候选 */
+  .suggest{display:none;margin:0 0 18px 0;max-width:560px;background:#FFFDF6;border-left:3px solid var(--cinnabar);padding:13px 18px;font-size:20px;letter-spacing:.14em}
+  .suggest.show{display:block}
+  .suggest .c{cursor:pointer;padding-right:22px}
+  .suggest .c:hover{color:var(--cinnabar)}
+  .suggest .tag{font-size:11px;color:var(--ink-2);letter-spacing:.06em;margin-left:4px}
+
+  .check{margin-top:44px;padding-top:20px;border-top:2px solid var(--rule);font-size:13px;color:var(--ink-2);letter-spacing:.14em;display:flex;gap:30px;flex-wrap:wrap}
+  .check b{color:var(--ink)}
+  .check .warn{color:var(--cinnabar)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <a class="back" href="index.html">← 返回原型目录</a>
+
+  <header>
+    <div class="brand">斟韵<small>稿纸</small></div>
+    <nav class="mode"><a href="#" class="on">唐诗</a><a href="#">宋词</a><a href="#">现代诗</a></nav>
+  </header>
+
+  <div class="ctl">
+    <button class="chip on" onclick="pickStyle(this)">李白 · 豪放</button>
+    <button class="chip" onclick="pickStyle(this)">杜甫 · 沉郁</button>
+    <button class="chip" onclick="pickStyle(this)">王维 · 空灵</button>
+    <button class="chip" onclick="pickStyle(this)">海子 · 质朴</button>
+    <span class="ref" id="ref">参考诗：<b>《山居秋暝》</b> 王维</span>
+    <button class="gen" onclick="genPoem()">生成整首草稿</button>
+  </div>
+
+  <div class="poem-title">《秋 雨》<span>七言绝句 · 平水韵 · 尤</span></div>
+
+  <div class="grid">
+    <div class="line">
+      <span class="no">一</span>
+      <span class="cell">暮</span><span class="cell">雨</span><span class="cell">敲</span><span class="cell">窗</span><span class="cell">入</span><span class="cell">客</span><span class="cell">舟<span class="rhyme"></span></span>
+    </div>
+
+    <div class="line">
+      <span class="no">二</span>
+      <span class="cell">孤</span><span class="cell">灯</span><span class="cell">照</span><span class="cell">壁</span>
+      <span class="cell" id="c5"><span class="cursor"></span></span>
+      <span class="cell" id="c6"></span>
+      <span class="cell" id="c7"></span>
+    </div>
+    <div class="suggest show" id="s2">
+      <span class="c" onclick="fillLine('影悠悠')">影悠悠<small class="tag">尤 ✓</small></span>
+      <span class="c" onclick="fillLine('岁华流')">岁华流<small class="tag">尤 ✓</small></span>
+      <span class="c" onclick="fillLine('梦难收')">梦难收<small class="tag">尤 ✓</small></span>
+      <span class="tag">续句 · 已在格内候位</span>
+    </div>
+
+    <div class="line">
+      <span class="no">三</span>
+      <span class="cell">秋</span><span class="cell">心</span><span class="cell">已</span><span class="cell">共</span><span class="cell">梧</span><span class="cell">桐</span><span class="cell">老</span>
+    </div>
+
+    <div class="line">
+      <span class="no">四</span>
+      <span class="cell">一</span><span class="cell">夜</span><span class="cell">西</span><span class="cell">风</span><span class="cell">万</span><span class="cell">木</span><span class="cell bad" id="bad">寒</span>
+    </div>
+    <div class="suggest" id="s4">
+      <span class="c" onclick="fixBad('愁')">愁<small class="tag">尤 ✓</small></span>
+      <span class="c" onclick="fixBad('洲')">洲<small class="tag">尤 ✓</small></span>
+      <span class="c" onclick="fixBad('流')">流<small class="tag">尤 ✓</small></span>
+      <span class="tag">合韵字 · 十四寒 → 尤</span>
+    </div>
+  </div>
+
+  <div class="check">
+    <span>韵脚：<b>1 舟 · 2 悠 · 4 愁</b>　平水韵 <b>下平十一尤</b></span>
+    <span class="warn">「寒」出韵（寒属上平十四寒）→ 合韵字候于格下</span>
+    <span>格律：首句入韵 · 仄起平收</span>
+  </div>
+</div>
+
+<script>
+  function fillLine(w){
+    const cs=[document.getElementById('c5'),document.getElementById('c6'),document.getElementById('c7')];
+    const chars=[...w];
+    cs.forEach((c,i)=>{
+      c.innerHTML = (i===cs.length-1) ? chars[i]+'<span class="rhyme"></span>' : chars[i];
+    });
+    document.getElementById('s2').classList.remove('show');
+  }
+  function fixBad(w){
+    const b=document.getElementById('bad');
+    b.innerHTML=w+'<span class="rhyme"></span>';
+    b.classList.remove('bad');
+    document.getElementById('s4').classList.remove('show');
+  }
+  function genPoem(){
+    const ls=document.querySelectorAll('.line');
+    ls.forEach((l,i)=>{ l.style.opacity=0; l.style.transition='opacity .5s '+(i*.45)+'s'; setTimeout(()=>l.style.opacity=1,50); });
+  }
+  /* 风格单选：高亮 + 参考诗联动 */
+  const REFS={
+    '李白 · 豪放':['《将进酒》','李白'],
+    '杜甫 · 沉郁':['《登高》','杜甫'],
+    '王维 · 空灵':['《山居秋暝》','王维'],
+    '海子 · 质朴':['《面朝大海，春暖花开》','海子']
+  };
+  function pickStyle(btn){
+    document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+    btn.classList.add('on');
+    const r=REFS[btn.textContent.trim()];
+    if(r) document.getElementById('ref').innerHTML='参考诗：<b>'+r[0]+'</b> '+r[1];
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>斟韵 · 原型 01 绢素印泥</title>
+<style>
+  :root{
+    --paper:#F5F1E4;      /* 绢素底 */
+    --ink:#221A12;        /* 暖墨 */
+    --ink-2:#5A4E3E;
+    --cinnabar:#9E2B25;   /* 印泥朱砂：只用于批注/韵脚 */
+    --ochre:#7A5C3E;
+    --line:#D8CDB5;
+    --card:#EFE9D8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--paper);color:var(--ink);font-family:"Noto Serif SC","Songti SC","STSong",serif}
+  body{
+    background-image:
+      radial-gradient(rgba(34,26,18,.028) 1px, transparent 1px),
+      radial-gradient(rgba(34,26,18,.022) 1px, transparent 1px);
+    background-size:34px 34px, 51px 51px;
+    background-position:0 0,17px 17px;
+    min-height:100vh;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:40px 28px 90px}
+  .back{display:inline-block;margin-bottom:24px;font-size:12.5px;color:var(--ink-2);letter-spacing:.22em;
+    text-decoration:none;border-bottom:1px solid transparent}
+  .back:hover{color:var(--cinnabar);border-bottom-color:var(--cinnabar)}
+
+  /* 题签（唯一的大胆元素） */
+  header{display:flex;align-items:flex-start;gap:26px;margin-bottom:40px}
+  .logo-side{writing-mode:vertical-rl;letter-spacing:.42em;font-size:30px;line-height:1;
+    padding:8px 10px;border-right:2px solid var(--ink);color:var(--ink)}
+  .logo-side small{font-size:12px;color:var(--ink-2);letter-spacing:.3em;margin-top:14px}
+  .head-main{flex:1}
+  .poem-title{font-size:44px;font-weight:600;letter-spacing:.34em}
+  .poem-title .sub{font-size:17px;color:var(--ink-2);letter-spacing:.28em;display:block;margin-top:10px}
+  .mode{display:flex;gap:14px;margin-top:18px;font-size:15px}
+  .mode a{color:var(--ink-2);text-decoration:none;letter-spacing:.14em;padding-bottom:3px;border-bottom:1px solid transparent}
+  .mode a.on{color:var(--ink);border-bottom-color:var(--ink)}
+  .mode a:hover{color:var(--ink)}
+
+  .ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:26px 0 34px}
+  .chip{font-size:13.5px;letter-spacing:.1em;padding:7px 16px;border:1px solid var(--line);
+    border-radius:2px;color:var(--ink-2);background:transparent;cursor:pointer;font-family:inherit}
+  .chip.on{color:var(--card);background:var(--ink);border-color:var(--ink)}
+  .chip:hover{border-color:var(--ink)}
+  .ref{margin-left:auto;font-size:13px;color:var(--ink-2)}
+  .ref b{color:var(--ink);font-weight:600}
+  button.gen{margin-left:14px;font-family:inherit;font-size:14.5px;letter-spacing:.18em;
+    padding:9px 26px;background:var(--cinnabar);color:#FBF7EC;border:none;cursor:pointer;
+    box-shadow:2px 3px 0 rgba(34,26,18,.25)}
+  button.gen:hover{background:#8C2620}
+
+  /* 诗稿画布 */
+  .canvas{position:relative}
+  .line{display:flex;align-items:baseline;gap:18px;padding:17px 8px;cursor:pointer;
+    border-left:2px solid transparent;transition:background .18s}
+  .line:hover{background:rgba(158,43,37,.045);border-left-color:var(--cinnabar)}
+  .line .no{font-size:12px;color:var(--ochre);letter-spacing:.2em;width:20px;flex:none}
+  .line .chars{font-size:27px;letter-spacing:.5em;line-height:1.8}
+  .line .chars .cursor{display:inline-block;width:1px;height:1.2em;background:var(--cinnabar);vertical-align:-.18em;
+    animation:blink 1.1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  /* 韵脚印点：朱砂小方——印泥语义 */
+  .rhyme{margin-left:.55em;display:inline-block;width:7px;height:7px;background:var(--cinnabar);
+    vertical-align:.12em;box-shadow:0 0 0 1px rgba(158,43,37,.25)}
+  /* 出韵字：朱砂 + 断笔（波浪）样式 */
+  .bad{color:var(--cinnabar);text-decoration:underline wavy var(--cinnabar) 1.5px;
+    text-underline-offset:.28em;text-decoration-thickness:1.5px}
+
+  /* 候选面板（浮层，纸签形态） */
+  .panel{display:none;margin:6px 0 26px 46px;padding:18px 24px 16px;background:var(--card);
+    border-left:3px solid var(--cinnabar);box-shadow:4px 6px 0 rgba(34,26,18,.12)}
+  .panel.show{display:block}
+  .panel .ph{font-size:12px;letter-spacing:.3em;color:var(--ochre);margin-bottom:10px}
+  .cands{display:flex;gap:22px;flex-wrap:wrap}
+  .cand{font-size:22px;letter-spacing:.14em;cursor:pointer;padding:6px 2px;border-bottom:1px solid transparent}
+  .cand:hover{border-bottom-color:var(--cinnabar);color:var(--cinnabar)}
+  .cand small{font-size:11px;color:var(--ink-2);letter-spacing:.06em;margin-left:8px}
+
+  /* 校验带 */
+  .check{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);
+    font-size:13px;color:var(--ink-2);letter-spacing:.12em;display:flex;gap:30px;flex-wrap:wrap}
+  .check b{color:var(--ink)}
+  .check .warn{color:var(--cinnabar)}
+
+  .foot{margin-top:70px;text-align:right;font-size:12px;color:var(--ink-2);letter-spacing:.3em}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <a class="back" href="index.html">← 返回原型目录</a>
+
+  <header>
+    <div class="logo-side">斟韵<small>斟酌之间·诗意自成</small></div>
+    <div class="head-main">
+      <h1 class="poem-title">秋 雨<span class="sub">七言绝句 · 平水韵 · 尤韵</span></h1>
+      <nav class="mode"><a href="#" class="on">唐诗</a><a href="#">宋词</a><a href="#">现代诗</a></nav>
+    </div>
+  </header>
+
+  <div class="ctl">
+    <button class="chip on" onclick="pickStyle(this)">李白 · 豪放</button>
+    <button class="chip" onclick="pickStyle(this)">杜甫 · 沉郁</button>
+    <button class="chip" onclick="pickStyle(this)">王维 · 空灵</button>
+    <button class="chip" onclick="pickStyle(this)">海子 · 质朴</button>
+    <span class="ref" id="ref">参考诗：<b>《山居秋暝》</b> 王维</span>
+    <button class="gen" onclick="genPoem()">生成整首草稿</button>
+  </div>
+
+  <div class="canvas" id="canvas">
+    <div class="line" onclick="togglePanel('p1')">
+      <span class="no">一</span>
+      <span class="chars">暮雨敲窗入客舟<span class="rhyme"></span></span>
+    </div>
+    <div class="line" onclick="togglePanel('p2')">
+      <span class="no">二</span>
+      <span class="chars" id="l2">孤灯照壁影悠悠<span class="rhyme"></span></span>
+    </div>
+    <div class="line" onclick="togglePanel('p3')">
+      <span class="no">三</span>
+      <span class="chars">秋心已共梧桐老</span>
+    </div>
+    <div class="line" onclick="togglePanel('p4')">
+      <span class="no">四</span>
+      <span class="chars" id="l4">一夜西风万木<b class="bad" id="bad">寒</b></span>
+    </div>
+  </div>
+
+  <!-- 补全候选（第二句续句） -->
+  <div class="panel" id="p2">
+    <div class="ph">续句 · 已写「孤灯照壁」</div>
+    <div class="cands">
+      <span class="cand" onclick="pick('l2','影悠悠')">影悠悠<small>尤韵 ✓</small></span>
+      <span class="cand" onclick="pick('l2','岁华流')">岁华流<small>尤韵 ✓</small></span>
+      <span class="cand" onclick="pick('l2','梦难收')">梦难收<small>尤韵 ✓</small></span>
+    </div>
+  </div>
+
+  <!-- 出韵修复候选（第四句合韵字） -->
+  <div class="panel" id="p4">
+    <div class="ph">「寒」不在尤韵 · 平水韵尤部合韵字</div>
+    <div class="cands">
+      <span class="cand" onclick="pick('bad','愁')">愁<small>尤韵 ✓</small></span>
+      <span class="cand" onclick="pick('bad','洲')">洲<small>尤韵 ✓</small></span>
+      <span class="cand" onclick="pick('bad','流')">流<small>尤韵 ✓</small></span>
+    </div>
+  </div>
+
+  <div class="check">
+    <span>韵脚：<b>1 舟 · 2 悠 · 4 愁</b>　平水韵 <b>下平十一尤</b></span>
+    <span class="warn">「寒」出韵（寒属上平十四寒）→ 已给出合韵字</span>
+    <span>格律：首句入韵 · 仄起平收</span>
+  </div>
+
+  <div class="foot">斟韵原型 01 · 绢素印泥</div>
+</div>
+
+<script>
+  function togglePanel(id){
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('show'));
+    document.getElementById(id).classList.add('show');
+  }
+  function pick(lineId, word){
+    if(lineId==='bad'){ document.getElementById('bad').outerHTML='<b class="bad" style="text-decoration:none">'+word+'</b>'; }
+    else document.getElementById(lineId).innerHTML = word + '<span class="rhyme"></span>';
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('show'));
+  }
+  function genPoem(){
+    const lines=document.querySelectorAll('.line');
+    lines.forEach((l,i)=>{ l.style.opacity=0; l.style.transition='opacity .5s '+(i*.45)+'s'; setTimeout(()=>l.style.opacity=1, 50); });
+  }
+  /* 风格单选：高亮 + 参考诗联动换一首 */
+  const REFS={
+    '李白 · 豪放':['《将进酒》','李白'],
+    '杜甫 · 沉郁':['《登高》','杜甫'],
+    '王维 · 空灵':['《山居秋暝》','王维'],
+    '海子 · 质朴':['《面朝大海，春暖花开》','海子']
+  };
+  function pickStyle(btn){
+    document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+    btn.classList.add('on');
+    const r=REFS[btn.textContent.trim()];
+    if(r) document.getElementById('ref').innerHTML='参考诗：<b>'+r[0]+'</b> '+r[1];
+  }
+</script>
+</body>
+</html>

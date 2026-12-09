@@ -1,0 +1,13 @@
+# 依赖与构建
+node_modules/
+.next/
+tsconfig.tsbuildinfo
+
+# 诗稿与本机数据（不入库）
+data/works.json
+
+# 环境与杂项
+.env
+.env.*
+*.log
+.DS_Store

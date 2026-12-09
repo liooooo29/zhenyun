@@ -1,0 +1,707 @@
+{
+  "source": "blankego/LyricPatterns（MIT）《欽定詞譜》数字本（src/a818-821.html）逐字转录；简体字段＝opencc tw→cn 机转；AI 未写格律数据",
+  "extracted": "2026-11-10",
+  "tunes": [
+    {
+      "id": "jiuzhangji",
+      "name": "九张机",
+      "nameTrad": "九張機",
+      "alias": [
+        "醉留客"
+      ],
+      "pinyins": [
+        "jiuzhangji",
+        "jzj"
+      ],
+      "page": "a818.html",
+      "blocks": [
+        {
+          "section": "十一首。《乐府雅词》无名氏",
+          "sectionTrad": "十一首。《樂府雅詞》無名氏",
+          "author": "《乐府雅词》无名氏",
+          "authorTrad": "《樂府雅詞》無名氏",
+          "rows": [
+            {
+              "example": "一張機。織梭光景去如飛。蘭芳夜永愁無寐。嘔嘔軋軋。織成春恨。留著侍郎歸。",
+              "exampleSimp": "一张机。织梭光景去如飞。兰芳夜永愁无寐。呕呕轧轧。织成春恨。留着侍郎归。",
+              "pattern": "●○<font color=\"#FF6600\">○</font>　●○○●●○<font color=\"#FF6600\">○</font>　○○●●○○<font color=\"#3333FF\">●</font>協○○●●　●○○●　○●●○<font color=\"#FF6600\">○</font>"
+            }
+          ]
+        },
+        {
+          "section": "十一首。《乐府雅词》无名氏",
+          "sectionTrad": "十一首。《樂府雅詞》無名氏",
+          "author": "《乐府雅词》无名氏",
+          "authorTrad": "《樂府雅詞》無名氏",
+          "rows": [
+            {
+              "example": "兩張機。月明人靜漏聲稀。千絲萬縷相縈繫。織成一段。回文錦字。將去寄呈伊。",
+              "exampleSimp": "两张机。月明人静漏声稀。千丝万缕相萦系。织成一段。回文锦字。将去寄呈伊。",
+              "pattern": "●○<font color=\"#FF6600\">○</font>　●○○●●○<font color=\"#FF6600\">○</font>　○○●●○○<font color=\"#3333FF\">●</font>協●○○●　○○●●　○●●○<font color=\"#FF6600\">○</font>"
+            }
+          ]
+        },
+        {
+          "section": "十一首。《乐府雅词》无名氏",
+          "sectionTrad": "十一首。《樂府雅詞》無名氏",
+          "author": "《乐府雅词》无名氏",
+          "authorTrad": "《樂府雅詞》無名氏",
+          "rows": [
+            {
+              "example": "三張機。中心有朵耍花兒。嬌紅嫩綠春明媚。君須早折。一枝濃豔。莫待過芳菲。",
+              "exampleSimp": "三张机。中心有朵耍花儿。娇红嫩绿春明媚。君须早折。一枝浓艳。莫待过芳菲。",
+              "pattern": "○○<font color=\"#FF6600\">○</font>　○○●●●○<font color=\"#FF6600\">○</font>　○○●●○○<font color=\"#3333FF\">●</font>協○○●●　●○○●　○●●○<font color=\"#FF6600\">○</font>"
+            }
+          ]
+        },
+        {
+          "section": "十一首。《乐府雅词》无名氏",
+          "sectionTrad": "十一首。《樂府雅詞》無名氏",
+          "author": "《乐府雅词》无名氏",
+          "authorTrad": "《樂府雅詞》無名氏",
+          "rows": [
+            {
+              "example": "四張機。鴛鴦織就欲雙飛。可憐未老頭先白。春波碧草。曉寒深處。相對浴紅衣。",
+              "exampleSimp": "四张机。鸳鸯织就欲双飞。可怜未老头先白。春波碧草。晓寒深处。相对浴红衣。",
+              "pattern": "●○<font color=\"#FF6600\">○</font>　○○●●●○<font color=\"#FF6600\">○</font>　●○●●○○<font color=\"#3333FF\">●</font>協○○●●　●○○●　○●●○<font color=\"#FF6600\">○</font>"
+            }
+          ]
+        },
+        {
+          "section": "十一首。《乐府雅词》无名氏",
+          "sectionTrad": "十一首。《樂府雅詞》無名氏",
+          "author": "《乐府雅词》无名氏",
+          "authorTrad": "《樂府雅詞》無名氏",
+          "rows": [
+            {
+              "example": "五張機。芳心密與巧心期。合歡樹上枝連理。雙頭花下。兩同心處。一對化生兒。",
+              "exampleSimp": "五张机。芳心密与巧心期。合欢树上枝连理。双头花下。两同心处。一对化生儿。",
+              "pattern": "●○<font color=\"#FF6600\">○</font>　○○●●●○<font color=\"#FF6600\">○</font>　○○●●○○<font color=\"#3333FF\">●</font>協○○○●　●○○●　●●●○<font color=\"#FF6600\">○</font>"
+            }
+          ]
+        },
+        {
+          "section": "十一首。《乐府雅词》无名氏",
+          "sectionTrad": "十一首。《樂府雅詞》無名氏",
+          "author": "《乐府雅词》无名氏",
+          "authorTrad": "《樂府雅詞》無名氏",
+          "rows": [
+            {
+              "example": "六張機。雕花鋪錦半離披。蘭芳別有留春計。爐添小篆。日長一線。相對繡工遲。",
+              "exampleSimp": "六张机。雕花铺锦半离披。兰芳别有留春计。炉添小篆。日长一线。相对绣工迟。",
+              "pattern": "●○<font color=\"#FF6600\">○</font>　○○○●●○<font color=\"#FF6600\">○</font>　○○●●○○<font color=\"#3333FF\">●</font>協○○●●　●○●●　○●●○<font color=\"#FF6600\">○</font>"
+            }
+          ]
+        },
+        {
+          "section": "十一首。《乐府雅词》无名氏",
+          "sectionTrad": "十一首。《樂府雅詞》無名氏",
+          "author": "《乐府雅词》无名氏",
+          "authorTrad": "《樂府雅詞》無名氏",
+          "rows": [
+            {
+              "example": "七張機。春蠶吐盡一生絲。莫教容易裁羅綺。無端剪破。仙鸞彩鳳。分作兩般衣。",
+              "exampleSimp": "七张机。春蚕吐尽一生丝。莫教容易裁罗绮。无端剪破。仙鸾彩凤。分作两般衣。",
+              "pattern": "●○<font color=\"#FF6600\">○</font>　○○●●●○<font color=\"#FF6600\">○</font>　●○○●○○<font color=\"#3333FF\">●</font>協○○●●　○○●●　○●●○<font color=\"#FF6600\">○</font>"
+            }
+          ]
+        },
+        {
+          "section": "十一首。《乐府雅词》无名氏",
+          "sectionTrad": "十一首。《樂府雅詞》無名氏",
+          "author": "《乐府雅词》无名氏",
+          "authorTrad": "《樂府雅詞》無名氏",
+          "rows": [
+            {
+              "example": "八張機。纖纖玉手住無時。蜀江濯盡春波媚。香遺囊麝。花房繡被。歸去意遲遲。",
+              "exampleSimp": "八张机。纤纤玉手住无时。蜀江濯尽春波媚。香遗囊麝。花房绣被。归去意迟迟。",
+              "pattern": "●○<font color=\"#FF6600\">○</font>　○○●●●○<font color=\"#FF6600\">○</font>　●○●●○○<font color=\"#3333FF\">●</font>協○○○●　○○●●　○●●○<font color=\"#FF6600\">○</font>"
+            }
+          ]
+        },
+        {
+          "section": "十一首。《乐府雅词》无名氏",
+          "sectionTrad": "十一首。《樂府雅詞》無名氏",
+          "author": "《乐府雅词》无名氏",
+          "authorTrad": "《樂府雅詞》無名氏",
+          "rows": [
+            {
+              "example": "九張機。一心長在百花枝。百花共作紅堆被。都將春色。藏頭裏面。不怕睡多時。",
+              "exampleSimp": "九张机。一心长在百花枝。百花共作红堆被。都将春色。藏头里面。不怕睡多时。",
+              "pattern": "●○<font color=\"#FF6600\">○</font>　●○○●●○<font color=\"#FF6600\">○</font>　●○●●○○<font color=\"#3333FF\">●</font>協○○○●　○○●●　●●●○<font color=\"#FF6600\">○</font>"
+            }
+          ]
+        },
+        {
+          "section": "十一首。《乐府雅词》无名氏",
+          "sectionTrad": "十一首。《樂府雅詞》無名氏",
+          "author": "《乐府雅词》无名氏",
+          "authorTrad": "《樂府雅詞》無名氏",
+          "rows": [
+            {
+              "example": "輕絲。象床玉手出新奇。千花萬草光凝碧。裁縫衣著。春天歌舞。飛蝶語黃鸝。",
+              "exampleSimp": "轻丝。象床玉手出新奇。千花万草光凝碧。裁缝衣着。春天歌舞。飞蝶语黄鹂。",
+              "pattern": "○<font color=\"#FF6600\">○</font>　●○●●●○<font color=\"#FF6600\">○</font>　○○●●○○<font color=\"#3333FF\">●</font>協○○○●　○○○●　○●●○<font color=\"#FF6600\">○</font>"
+            }
+          ]
+        },
+        {
+          "section": "十一首。《乐府雅词》无名氏",
+          "sectionTrad": "十一首。《樂府雅詞》無名氏",
+          "author": "《乐府雅词》无名氏",
+          "authorTrad": "《樂府雅詞》無名氏",
+          "rows": [
+            {
+              "example": "春衣。素絲染就已堪悲。塵昏汙汙無顏色。應同秋扇。從茲永棄。無復奉君時。",
+              "exampleSimp": "春衣。素丝染就已堪悲。尘昏污污无颜色。应同秋扇。从兹永弃。无复奉君时。",
+              "pattern": "○<font color=\"#FF6600\">○</font>　●○●●●○<font color=\"#FF6600\">○</font>　○○●●○○<font color=\"#3333FF\">●</font>協○○○●　○○●●　○●●○<font color=\"#FF6600\">○</font>"
+            }
+          ]
+        },
+        {
+          "section": "又一体　九首，无前后口号。",
+          "sectionTrad": "又一體　九首，無前後口號。",
+          "author": "《乐府雅词》无名氏",
+          "authorTrad": "《樂府雅詞》無名氏",
+          "rows": [
+            {
+              "example": "一張機。採桑陌上試春衣。風晴日暖慵無力。桃花枝上。啼鶯言語。不肯放人歸。",
+              "exampleSimp": "一张机。采桑陌上试春衣。风晴日暖慵无力。桃花枝上。啼莺言语。不肯放人归。",
+              "pattern": "●○<font color=\"#FF6600\">○</font>　●○●●●○<font color=\"#FF6600\">○</font>　○○●●○○●　○○○●　○○○●　●●●○<font color=\"#FF6600\">○</font>"
+            }
+          ]
+        },
+        {
+          "section": "又一体　九首，无前后口号。",
+          "sectionTrad": "又一體　九首，無前後口號。",
+          "author": "《乐府雅词》无名氏",
+          "authorTrad": "《樂府雅詞》無名氏",
+          "rows": [
+            {
+              "example": "兩張機。行人立馬意遲遲。深心未忍輕分付。回頭一笑。花間歸去。只恐被花知。",
+              "exampleSimp": "两张机。行人立马意迟迟。深心未忍轻分付。回头一笑。花间归去。只恐被花知。",
+              "pattern": "●○<font color=\"#FF6600\">○</font>　○○●●●○<font color=\"#FF6600\">○</font>　○○●●○○●　○○●●　○○○●　●●●○<font color=\"#FF6600\">○</font>"
+            }
+          ]
+        },
+        {
+          "section": "又一体　九首，无前后口号。",
+          "sectionTrad": "又一體　九首，無前後口號。",
+          "author": "《乐府雅词》无名氏",
+          "authorTrad": "《樂府雅詞》無名氏",
+          "rows": [
+            {
+              "example": "三張機。吳蠶已老燕雛飛。東風宴罷長洲苑。輕綃催趁。館娃宮女。要換舞時衣。",
+              "exampleSimp": "三张机。吴蚕已老燕雏飞。东风宴罢长洲苑。轻绡催趁。馆娃宫女。要换舞时衣。",
+              "pattern": "○○<font color=\"#FF6600\">○</font>　○○●●●○<font color=\"#FF6600\">○</font>　○○●●○○●　○○○●　○○○●　●●●○<font color=\"#FF6600\">○</font>"
+            }
+          ]
+        },
+        {
+          "section": "又一体　九首，无前后口号。",
+          "sectionTrad": "又一體　九首，無前後口號。",
+          "author": "《乐府雅词》无名氏",
+          "authorTrad": "《樂府雅詞》無名氏",
+          "rows": [
+            {
+              "example": "四張機。咿啞聲裏暗顰眉。回梭織朵垂蓮子。盤花易綰。愁心難整。脈脈亂如絲。",
+              "exampleSimp": "四张机。咿哑声里暗颦眉。回梭织朵垂莲子。盘花易绾。愁心难整。脉脉乱如丝。",
+              "pattern": "●○<font color=\"#FF6600\">○</font>　○○○●●○<font color=\"#FF6600\">○</font>　○○●●○○●　○○●●　○○○●　●●●○<font color=\"#FF6600\">○</font>"
+            }
+          ]
+        },
+        {
+          "section": "又一体　九首，无前后口号。",
+          "sectionTrad": "又一體　九首，無前後口號。",
+          "author": "《乐府雅词》无名氏",
+          "authorTrad": "《樂府雅詞》無名氏",
+          "rows": [
+            {
+              "example": "五張機。橫紋織就沈郎詩。中心一句無人會。不言愁恨。不言憔悴。只憑寄相思。",
+              "exampleSimp": "五张机。横纹织就沈郎诗。中心一句无人会。不言愁恨。不言憔悴。只凭寄相思。",
+              "pattern": "●○<font color=\"#FF6600\">○</font>　○○●●●○<font color=\"#FF6600\">○</font>　○○●●○○●　●○○●　●○○●　●●●○<font color=\"#FF6600\">○</font>"
+            }
+          ]
+        },
+        {
+          "section": "又一体　九首，无前后口号。",
+          "sectionTrad": "又一體　九首，無前後口號。",
+          "author": "《乐府雅词》无名氏",
+          "authorTrad": "《樂府雅詞》無名氏",
+          "rows": [
+            {
+              "example": "六張機。行行都是耍花兒。花間更有雙蝴蝶。停梭一晌。閑窗影裏。獨自看多時。",
+              "exampleSimp": "六张机。行行都是耍花儿。花间更有双蝴蝶。停梭一晌。闲窗影里。独自看多时。",
+              "pattern": "●○<font color=\"#FF6600\">○</font>　○○○●●○<font color=\"#FF6600\">○</font>　○○●●○○●　○○●●　○○●●　●●●○<font color=\"#FF6600\">○</font>"
+            }
+          ]
+        },
+        {
+          "section": "又一体　九首，无前后口号。",
+          "sectionTrad": "又一體　九首，無前後口號。",
+          "author": "《乐府雅词》无名氏",
+          "authorTrad": "《樂府雅詞》無名氏",
+          "rows": [
+            {
+              "example": "七張機。鴛鴦織就又遲疑。只恐被人輕裁剪。分飛兩處。一場離恨。何計再相隨。",
+              "exampleSimp": "七张机。鸳鸯织就又迟疑。只恐被人轻裁剪。分飞两处。一场离恨。何计再相随。",
+              "pattern": "●○<font color=\"#FF6600\">○</font>　○○●●●○<font color=\"#FF6600\">○</font>　●●●○○○●　○○●●　●○○●　○●●○<font color=\"#FF6600\">○</font>"
+            }
+          ]
+        },
+        {
+          "section": "又一体　九首，无前后口号。",
+          "sectionTrad": "又一體　九首，無前後口號。",
+          "author": "《乐府雅词》无名氏",
+          "authorTrad": "《樂府雅詞》無名氏",
+          "rows": [
+            {
+              "example": "八張機。回紋知是阿誰詩。織成一片淒涼意。行行讀遍。厭厭無語。不忍更尋思。",
+              "exampleSimp": "八张机。回纹知是阿谁诗。织成一片凄凉意。行行读遍。厌厌无语。不忍更寻思。",
+              "pattern": "●○<font color=\"#FF6600\">○</font>　○○○●●○<font color=\"#FF6600\">○</font>　●○●●○○●　○○●●　○○○●　●●●○<font color=\"#FF6600\">○</font>"
+            }
+          ]
+        },
+        {
+          "section": "又一体　九首，无前后口号。",
+          "sectionTrad": "又一體　九首，無前後口號。",
+          "author": "《乐府雅词》无名氏",
+          "authorTrad": "《樂府雅詞》無名氏",
+          "rows": [
+            {
+              "example": "九張機。雙花雙葉又雙枝。薄情自古多離別。從頭到底。將心縈繫。穿過一條絲。",
+              "exampleSimp": "九张机。双花双叶又双枝。薄情自古多离别。从头到底。将心萦系。穿过一条丝。",
+              "pattern": "●○<font color=\"#FF6600\">○</font>　○○○●●○<font color=\"#FF6600\">○</font>　●○●●○○●　○○●●　○○○●　○●●○<font color=\"#FF6600\">○</font>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "meihuaqu",
+      "name": "梅花曲",
+      "nameTrad": "梅花曲",
+      "alias": [],
+      "pinyins": [
+        "meihuaqu",
+        "mhq"
+      ],
+      "page": "a819.html",
+      "blocks": [
+        {
+          "section": "刘几梅花曲三首",
+          "sectionTrad": "劉幾梅花曲三首",
+          "author": "刘几",
+          "authorTrad": "劉幾",
+          "rows": [
+            {
+              "example": "漢宮中侍女。嬌額半塗黃。盈盈粉色淩時。寒玉體。先透薄妝。",
+              "exampleSimp": "汉宫中侍女。娇额半涂黄。盈盈粉色凌时。寒玉体。先透薄妆。",
+              "pattern": "●○○●●　○●●○<font color=\"#FF6600\">○</font>　○○●●○○　○●●　○●●<font color=\"#FF6600\">○</font>"
+            },
+            {
+              "example": "好借月魂來。娉婷畫燭旁。惟恐隨。陽春好夢去。所思飛揚。",
+              "exampleSimp": "好借月魂来。娉婷画烛旁。惟恐随。阳春好梦去。所思飞扬。",
+              "pattern": "●●●○○　○○●●<font color=\"#FF6600\">○</font>　○●○　○○●●●　●●○<font color=\"#FF6600\">○</font>"
+            },
+            {
+              "example": "宜向風亭把盞。酬孤豔。醉永夕何妨。雪徑蕊。真凝密。降回輿。認暗香。",
+              "exampleSimp": "宜向风亭把盏。酬孤艳。醉永夕何妨。雪径蕊。真凝密。降回舆。认暗香。",
+              "pattern": "○●○○●●　○○●　●●●○<font color=\"#FF6600\">○</font>　●●●　○○●　●○○　●●<font color=\"#FF6600\">○</font>"
+            },
+            {
+              "example": "不為藉我作和羹。肯放結子花狂。向上林。留此占年芳。",
+              "exampleSimp": "不为藉我作和羹。肯放结子花狂。向上林。留此占年芳。",
+              "pattern": "●●●●●○○　●●●●○<font color=\"#FF6600\">○</font>　●●○　○●●○<font color=\"#FF6600\">○</font>"
+            }
+          ]
+        },
+        {
+          "section": "刘几梅花曲三首",
+          "sectionTrad": "劉幾梅花曲三首",
+          "author": "刘几",
+          "authorTrad": "劉幾",
+          "rows": [
+            {
+              "example": "結子非貪。有香不俗。宜當鼎鼐嘗。偶先紅紫。度韻華、玉笛占年芳。",
+              "exampleSimp": "结子非贪。有香不俗。宜当鼎鼐尝。偶先红紫。度韵华、玉笛占年芳。",
+              "pattern": "●●○○　●○●●　○○●●<font color=\"#FF6600\">○</font>　●○○●　●●○　●●●○<font color=\"#FF6600\">○</font>"
+            },
+            {
+              "example": "眾花雜色滿上林。未能教。臘雪埋藏。卻怕春風漏洩。一一盡天香。",
+              "exampleSimp": "众花杂色满上林。未能教。腊雪埋藏。却怕春风漏泄。一一尽天香。",
+              "pattern": "●○●●●●○　●○○　●●○<font color=\"#FF6600\">○</font>　●●○○●●　●●●○<font color=\"#FF6600\">○</font>"
+            },
+            {
+              "example": "不須更御鉛黃。知國色稟自。天真殊常。只裁雲縷。奈芳滑。玉體想仙妝。",
+              "exampleSimp": "不须更御铅黄。知国色禀自。天真殊常。只裁云缕。奈芳滑。玉体想仙妆。",
+              "pattern": "●○●●○<font color=\"#FF6600\">○</font>　○●●●●　○○○<font color=\"#FF6600\">○</font>　●○○●　●○●　●●●○<font color=\"#FF6600\">○</font>"
+            },
+            {
+              "example": "少陵為爾東閣。美豔激詩腸。漢已陰未雨春光。無心賦海棠。",
+              "exampleSimp": "少陵为尔东阁。美艳激诗肠。汉已阴未雨春光。无心赋海棠。",
+              "pattern": "●○●●○●　●●●○<font color=\"#FF6600\">○</font>　○●○●●○○　○○●●<font color=\"#FF6600\">○</font>"
+            }
+          ]
+        },
+        {
+          "section": "刘几梅花曲三首",
+          "sectionTrad": "劉幾梅花曲三首",
+          "author": "刘几",
+          "authorTrad": "劉幾",
+          "rows": [
+            {
+              "example": "淺淺池塘。深深庭院。復出短短垣牆。年年為爾。若九真巡會。寶惜流芳。",
+              "exampleSimp": "浅浅池塘。深深庭院。复出短短垣墙。年年为尔。若九真巡会。宝惜流芳。",
+              "pattern": "●●○○　○○○●　●●●●○<font color=\"#FF6600\">○</font>　○○●●　●●○○●　●●○<font color=\"#FF6600\">○</font>"
+            },
+            {
+              "example": "向人自有。綿渺無言。深意深藏。傾國傾城。天教與。抵死芳香。",
+              "exampleSimp": "向人自有。绵渺无言。深意深藏。倾国倾城。天教与。抵死芳香。",
+              "pattern": "●○●●　○●○○　○●○<font color=\"#FF6600\">○</font>　○●○○　○○●　●●○<font color=\"#FF6600\">○</font>"
+            },
+            {
+              "example": "嫋須金色。輕危欲壓。綽約冠中央。帶團紅燭。蘭肌粉豔巧能妝。",
+              "exampleSimp": "袅须金色。轻危欲压。绰约冠中央。带团红烛。兰肌粉艳巧能妆。",
+              "pattern": "●○○●　○○●●　●●●○<font color=\"#FF6600\">○</font>　●○○●　○○●●●○<font color=\"#FF6600\">○</font>"
+            },
+            {
+              "example": "嬋娟一種風流。如雪如冰衣霓裳。永日依倚。春風笑野棠。",
+              "exampleSimp": "婵娟一种风流。如雪如冰衣霓裳。永日依倚。春风笑野棠。",
+              "pattern": "○○●●○○　○●○○●○<font color=\"#FF6600\">○</font>　●●○●　○○●●<font color=\"#FF6600\">○</font>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bomei",
+      "name": "薄媚",
+      "nameTrad": "薄媚",
+      "alias": [],
+      "pinyins": [
+        "bomei",
+        "bm"
+      ],
+      "page": "a820.html",
+      "blocks": [
+        {
+          "section": "入破第一",
+          "sectionTrad": "入破第一",
+          "author": "董颖",
+          "authorTrad": "董穎",
+          "rows": [
+            {
+              "example": "窣湘裙。搖漢佩。步步香風起。斂雙娥。論時事。蘭心巧會君意。",
+              "exampleSimp": "窣湘裙。摇汉佩。步步香风起。敛双娥。论时事。兰心巧会君意。",
+              "pattern": "●○○　○●<font color=\"#3333FF\">●</font>協●●○○<font color=\"#3333FF\">●</font>協●○○　●○<font color=\"#3333FF\">●</font>協○○●●○<font color=\"#3333FF\">●</font>協"
+            },
+            {
+              "example": "殊珍異寶。猶自朝臣未與。妾何人、被此隆恩。雖令效死。奉嚴旨。",
+              "exampleSimp": "殊珍异宝。犹自朝臣未与。妾何人、被此隆恩。虽令效死。奉严旨。",
+              "pattern": "○○●●　○●○○●<font color=\"#3333FF\">●</font>協●○○　●●○○　○○●<font color=\"#3333FF\">●</font>協●○<font color=\"#3333FF\">●</font>協"
+            },
+            {
+              "example": "隱約龍姿欣悅。重把甘言說。辭俊雅。質娉婷。天教汝、眾美兼備。",
+              "exampleSimp": "隐约龙姿欣悦。重把甘言说。辞俊雅。质娉婷。天教汝、众美兼备。",
+              "pattern": "●●○○○●　○●○○●　○●●　●○○　○○●　●●○<font color=\"#3333FF\">●</font>協"
+            },
+            {
+              "example": "聞吳重色。憑汝和親。應為靖邊陲。將別金門。俄揮粉淚。靚妝洗。",
+              "exampleSimp": "闻吴重色。凭汝和亲。应为靖边陲。将别金门。俄挥粉泪。靓妆洗。",
+              "pattern": "○○●●　○●○○　○●●○<font color=\"#FF6600\">○</font>　○●○○　○○●<font color=\"#3333FF\">●</font>協●○<font color=\"#3333FF\">●</font>協"
+            }
+          ]
+        },
+        {
+          "section": "第二虚催",
+          "sectionTrad": "第二虛催",
+          "author": "董颖",
+          "authorTrad": "董穎",
+          "rows": [
+            {
+              "example": "飛雲駛。香車故國難回睇。芳心漸搖。迤邐吳都繁麗。",
+              "exampleSimp": "飞云驶。香车故国难回睇。芳心渐摇。迤逦吴都繁丽。",
+              "pattern": "○○<font color=\"#3333FF\">●</font>協○○●●○○<font color=\"#3333FF\">●</font>協○○●○　○●○○○<font color=\"#3333FF\">●</font>協"
+            },
+            {
+              "example": "忠臣子胥。預知道。為邦崇諫言先啟。願勿容其至。周亡褒姒。商傾妲己。",
+              "exampleSimp": "忠臣子胥。预知道。为邦崇谏言先启。愿勿容其至。周亡褒姒。商倾妲己。",
+              "pattern": "○○●○　●○●　○○○●○○<font color=\"#3333FF\">●</font>協●●○○<font color=\"#3333FF\">●</font>協○○○<font color=\"#3333FF\">●</font>協○○●<font color=\"#3333FF\">●</font>協"
+            },
+            {
+              "example": "吳王卻嫌胥逆耳。才經眼、便深恩愛。東風暗綻嬌蕊。彩鸞翻妒伊。",
+              "exampleSimp": "吴王却嫌胥逆耳。才经眼、便深恩爱。东风暗绽娇蕊。彩鸾翻妒伊。",
+              "pattern": "○○●○○●<font color=\"#3333FF\">●</font>協○○●　●○○●　○○●●○<font color=\"#3333FF\">●</font>協●○○●<font color=\"#FF6600\">○</font>"
+            },
+            {
+              "example": "得取次、於飛共戲。金屋看承。他宮盡廢。",
+              "exampleSimp": "得取次、于飞共戏。金屋看承。他宫尽废。",
+              "pattern": "●●●　○○●<font color=\"#3333FF\">●</font>協○●○○　○○●<font color=\"#3333FF\">●</font>協"
+            }
+          ]
+        },
+        {
+          "section": "第三衮遍",
+          "sectionTrad": "第三袞遍",
+          "author": "董颖",
+          "authorTrad": "董穎",
+          "rows": [
+            {
+              "example": "華宴夕。燈搖醉。粉菡萏。籠蟾桂。揚翠袖。含風舞。輕妙處。驚鴻態。",
+              "exampleSimp": "华宴夕。灯摇醉。粉菡萏。笼蟾桂。扬翠袖。含风舞。轻妙处。惊鸿态。",
+              "pattern": "○●●　○○<font color=\"#3333FF\">●</font>協●●●　○○<font color=\"#3333FF\">●</font>協○●●　○○●　○●●　○○<font color=\"#3333FF\">●</font>協"
+            },
+            {
+              "example": "分明是。瑤台瓊榭。閬苑蓬壺。景盡移此地。花繞仙步。鶯隨管吹。",
+              "exampleSimp": "分明是。瑶台琼榭。阆苑蓬壶。景尽移此地。花绕仙步。莺随管吹。",
+              "pattern": "○○<font color=\"#3333FF\">●</font>協○○○●　●●○○　●●○●<font color=\"#3333FF\">●</font>協○●○●　○○●<font color=\"#3333FF\">●</font>協"
+            },
+            {
+              "example": "寶帳暖留春。百和馥郁融鴛被。銀漏永。楚雲濃。三竽日、猶褪霞衣。",
+              "exampleSimp": "宝帐暖留春。百和馥郁融鸳被。银漏永。楚云浓。三竽日、犹褪霞衣。",
+              "pattern": "●●●○○　●●●●○○<font color=\"#3333FF\">●</font>協○●●　●○○　○○●　○●○<font color=\"#FF6600\">○</font>"
+            },
+            {
+              "example": "宿酲輕涴。嗅宮花。雙帶繫。合同心時。波下比目。深憐到底。",
+              "exampleSimp": "宿酲轻涴。嗅宫花。双带系。合同心时。波下比目。深怜到底。",
+              "pattern": "●○○●　●○○　○●<font color=\"#3333FF\">●</font>協●○○<font color=\"#FF6600\">○</font>　○●●●　○○●<font color=\"#3333FF\">●</font>協"
+            }
+          ]
+        },
+        {
+          "section": "第四催拍",
+          "sectionTrad": "第四催拍",
+          "author": "董颖",
+          "authorTrad": "董穎",
+          "rows": [
+            {
+              "example": "耳盈絲竹。眼搖珠翠。迷樂事。宮闈內。爭知。漸國勢陵夷。",
+              "exampleSimp": "耳盈丝竹。眼摇珠翠。迷乐事。宫闱内。争知。渐国势陵夷。",
+              "pattern": "●○○●　●○○<font color=\"#3333FF\">●</font>協○●<font color=\"#3333FF\">●</font>協○○<font color=\"#3333FF\">●</font>協○<font color=\"#FF6600\">○</font>　●●●○<font color=\"#FF6600\">○</font>"
+            },
+            {
+              "example": "奸臣獻佞。轉恣奢淫。天譴歲屢饑。從此萬姓離心解體。越遣使。",
+              "exampleSimp": "奸臣献佞。转恣奢淫。天谴岁屡饥。从此万姓离心解体。越遣使。",
+              "pattern": "○○●●　●●○○　○●●●<font color=\"#FF6600\">○</font>　○●●●○○●<font color=\"#3333FF\">●</font>協●●<font color=\"#3333FF\">●</font>協"
+            },
+            {
+              "example": "陰窺虛實。蚤夜營邊備。兵未動。子胥存。雖堪伐。尚畏忠義。",
+              "exampleSimp": "阴窥虚实。蚤夜营边备。兵未动。子胥存。虽堪伐。尚畏忠义。",
+              "pattern": "○○○●　●●○○<font color=\"#3333FF\">●</font>協○●●　●○○　○○●　●●○<font color=\"#3333FF\">●</font>協"
+            },
+            {
+              "example": "斯人既戮。又且嚴兵捲土。赴黃池觀釁。種蠡方雲可矣。",
+              "exampleSimp": "斯人既戮。又且严兵卷土。赴黄池观衅。种蠡方云可矣。",
+              "pattern": "○○●●　●●○○●●　●○○○●　●●○○●<font color=\"#3333FF\">●</font>協"
+            }
+          ]
+        },
+        {
+          "section": "第五衮遍",
+          "sectionTrad": "第五袞遍",
+          "author": "董颖",
+          "authorTrad": "董穎",
+          "rows": [
+            {
+              "example": "機有神。征鼙一鼓。萬里襟喉地。庭喋血。誅留守。憐屈服。斂兵還。危如此。",
+              "exampleSimp": "机有神。征鼙一鼓。万里襟喉地。庭喋血。诛留守。怜屈服。敛兵还。危如此。",
+              "pattern": "○●○　○○●●　●●○○<font color=\"#3333FF\">●</font>協○●●　○○●　○●●　●○○　○○<font color=\"#3333FF\">●</font>協"
+            },
+            {
+              "example": "當除禍本。重結人心。爭奈竟荒迷。戰骨方埋。靈旗又指。",
+              "exampleSimp": "当除祸本。重结人心。争奈竟荒迷。战骨方埋。灵旗又指。",
+              "pattern": "○○●●　○●○○　○●●○<font color=\"#FF6600\">○</font>　●●○○　○○●<font color=\"#3333FF\">●</font>協"
+            },
+            {
+              "example": "勢連敗。柔荑攜泣。不忍相拋棄。身在兮、心先死。宵奔兮、兵已前圍。",
+              "exampleSimp": "势连败。柔荑携泣。不忍相抛弃。身在兮、心先死。宵奔兮、兵已前围。",
+              "pattern": "●○●　○○○●　●●○○<font color=\"#3333FF\">●</font>協○●○　○○<font color=\"#3333FF\">●</font>協○○○　○●○<font color=\"#FF6600\">○</font>"
+            },
+            {
+              "example": "謀窮計盡。唳鶴啼猿。聞處分外悲。丹穴縱近。誰容再歸。",
+              "exampleSimp": "谋穷计尽。唳鹤啼猿。闻处分外悲。丹穴纵近。谁容再归。",
+              "pattern": "○○●●　●●○○　○●●●○　○●●●　○○●<font color=\"#FF6600\">○</font>"
+            }
+          ]
+        },
+        {
+          "section": "第六歇拍",
+          "sectionTrad": "第六歇拍",
+          "author": "董颖",
+          "authorTrad": "董穎",
+          "rows": [
+            {
+              "example": "哀誠屢吐。甬東分賜。垂暮日。置荒隅。心知愧。寶鍔紅委。",
+              "exampleSimp": "哀诚屡吐。甬东分赐。垂暮日。置荒隅。心知愧。宝锷红委。",
+              "pattern": "○○●●　●○○<font color=\"#3333FF\">●</font>協○●●　●○○　○○<font color=\"#3333FF\">●</font>協●●○<font color=\"#3333FF\">●</font>協"
+            },
+            {
+              "example": "鸞存鳳去。辜負恩憐。情不似虞姬。尚望論功。榮還故里。",
+              "exampleSimp": "鸾存凤去。辜负恩怜。情不似虞姬。尚望论功。荣还故里。",
+              "pattern": "○○●●　○●○○　○●●○<font color=\"#FF6600\">○</font>　●●●○　○○●<font color=\"#3333FF\">●</font>協"
+            },
+            {
+              "example": "降令日。吳亡赦汝。越與吳何異。吳正怨。越方疑。從公論便去妖類。",
+              "exampleSimp": "降令日。吴亡赦汝。越与吴何异。吴正怨。越方疑。从公论便去妖类。",
+              "pattern": "●●●　○○●●　●●○○<font color=\"#3333FF\">●</font>協○●●　●○○　○○●●●○<font color=\"#3333FF\">●</font>協"
+            },
+            {
+              "example": "娥眉宛轉。竟殞鮫綃。香骨委塵泥。渺渺姑蘇。荒蕪鹿戲。",
+              "exampleSimp": "娥眉宛转。竟殒鲛绡。香骨委尘泥。渺渺姑苏。荒芜鹿戏。",
+              "pattern": "○○●●　●●○○　○●●○<font color=\"#FF6600\">○</font>　●●○○　○○●<font color=\"#3333FF\">●</font>協"
+            }
+          ]
+        },
+        {
+          "section": "第七煞哀",
+          "sectionTrad": "第七煞哀",
+          "author": "董颖",
+          "authorTrad": "董穎",
+          "rows": [
+            {
+              "example": "王公子。青春更才美。風流慕連理。耶溪一日。悠悠回首凝思。",
+              "exampleSimp": "王公子。青春更才美。风流慕连理。耶溪一日。悠悠回首凝思。",
+              "pattern": "○○<font color=\"#3333FF\">●</font>協○○●○<font color=\"#3333FF\">●</font>協○○●○<font color=\"#3333FF\">●</font>協○○●●　○○○●○<font color=\"#FF6600\">○</font>"
+            },
+            {
+              "example": "雲鬟煙鬢。玉佩霞裙。依約露妍姿。送目驚喜。俄迂玉趾。同仙騎。",
+              "exampleSimp": "云鬟烟鬓。玉佩霞裙。依约露妍姿。送目惊喜。俄迂玉趾。同仙骑。",
+              "pattern": "○○○●　●●○○　○●●○<font color=\"#FF6600\">○</font>　●●○<font color=\"#3333FF\">●</font>協○○●<font color=\"#3333FF\">●</font>協○○<font color=\"#3333FF\">●</font>協"
+            },
+            {
+              "example": "洞府歸去。簾櫳窈窕戲魚水。正一點犀通。遽別恨何已。",
+              "exampleSimp": "洞府归去。帘栊窈窕戏鱼水。正一点犀通。遽别恨何已。",
+              "pattern": "●●○●　○○●●●○<font color=\"#3333FF\">●</font>協●●●○○　●●●○<font color=\"#3333FF\">●</font>協"
+            },
+            {
+              "example": "媚魄千載。教人屬意。況當時。金殿裏。",
+              "exampleSimp": "媚魄千载。教人属意。况当时。金殿里。",
+              "pattern": "●●○●　○○●<font color=\"#3333FF\">●</font>協●○<font color=\"#FF6600\">○</font>　○●<font color=\"#3333FF\">●</font>協"
+            }
+          ]
+        },
+        {
+          "section": "排遍第八",
+          "sectionTrad": "排遍第八",
+          "author": "董颖",
+          "authorTrad": "董穎",
+          "rows": [
+            {
+              "example": "怒潮捲雪。巍岫布雲。越襟吳帶如斯。有客經遊。月伴風隨。直盛世。",
+              "exampleSimp": "怒潮卷雪。巍岫布云。越襟吴带如斯。有客经游。月伴风随。直盛世。",
+              "pattern": "●○●●　○●●○　●○○●○<font color=\"#FF6600\">○</font>　●●○○　●●○<font color=\"#FF6600\">○</font>　●●<font color=\"#3333FF\">●</font>協"
+            },
+            {
+              "example": "觀此江山美。合放懷、何事卻興悲。不為回頭。舊谷天涯。",
+              "exampleSimp": "观此江山美。合放怀、何事却兴悲。不为回头。旧谷天涯。",
+              "pattern": "○●○○<font color=\"#3333FF\">●</font>協●●○　○●●○<font color=\"#FF6600\">○</font>　●●○○　●●○<font color=\"#FF6600\">○</font>"
+            },
+            {
+              "example": "為想前君事。越王嫁禍獻西施。吳即中深機。闔廬死。有遺誓。勾踐心誅夷。",
+              "exampleSimp": "为想前君事。越王嫁祸献西施。吴即中深机。阖庐死。有遗誓。勾践心诛夷。",
+              "pattern": "●●○○<font color=\"#3333FF\">●</font>協●○●●●○<font color=\"#FF6600\">○</font>　○●●○<font color=\"#FF6600\">○</font>　●○<font color=\"#3333FF\">●</font>協●○<font color=\"#3333FF\">●</font>協○●●○<font color=\"#FF6600\">○</font>"
+            },
+            {
+              "example": "吳未干戈出境。倉卒越兵。投怒夫差。鼎沸鯨鯢。越遭勍敵。可憐無計脫重圍。",
+              "exampleSimp": "吴未干戈出境。仓卒越兵。投怒夫差。鼎沸鲸鲵。越遭勍敌。可怜无计脱重围。",
+              "pattern": "○●○○●●　○●●○　○●○<font color=\"#FF6600\">○</font>　●●○<font color=\"#FF6600\">○</font>　●○○●　●○○●●○<font color=\"#FF6600\">○</font>"
+            },
+            {
+              "example": "歸路茫然。城郭丘墟。飄泊稽山裏。旅魂暗逐戰塵飛。天日慘無輝。",
+              "exampleSimp": "归路茫然。城郭丘墟。飘泊稽山里。旅魂暗逐战尘飞。天日惨无辉。",
+              "pattern": "○●○○　○●○○　○●○○<font color=\"#3333FF\">●</font>協●○●●●○<font color=\"#FF6600\">○</font>　○●●○<font color=\"#FF6600\">○</font>"
+            }
+          ]
+        },
+        {
+          "section": "排遍第九",
+          "sectionTrad": "排遍第九",
+          "author": "董颖",
+          "authorTrad": "董穎",
+          "rows": [
+            {
+              "example": "自念平生。英氣淩雲。凜然萬里宣威。那知此際。熊虎塗窮。來伴麋鹿早棲。",
+              "exampleSimp": "自念平生。英气凌云。凛然万里宣威。那知此际。熊虎涂穷。来伴麋鹿早栖。",
+              "pattern": "●●○○　○●○○　●○●●○<font color=\"#FF6600\">○</font>　●○●<font color=\"#3333FF\">●</font>協○●○○　○●○●○<font color=\"#FF6600\">○</font>"
+            },
+            {
+              "example": "既甘臣妾猶不許。何為計。爭若都燔寶器。盡誅吾妻子。",
+              "exampleSimp": "既甘臣妾犹不许。何为计。争若都燔宝器。尽诛吾妻子。",
+              "pattern": "●○○●○●●　○○<font color=\"#3333FF\">●</font>協○●○○●<font color=\"#3333FF\">●</font>協●○○○<font color=\"#3333FF\">●</font>協"
+            },
+            {
+              "example": "徑將死戰決雄雌。天意恐憐之。偶聞太宰。正擅權、貪賂市恩私。",
+              "exampleSimp": "径将死战决雄雌。天意恐怜之。偶闻太宰。正擅权、贪赂市恩私。",
+              "pattern": "●○●●●○<font color=\"#FF6600\">○</font>　○●●○<font color=\"#FF6600\">○</font>　●○●●　●●○　○●●○<font color=\"#FF6600\">○</font>"
+            },
+            {
+              "example": "因將寶玩獻誠。雖脫霜戈。石室囚繫。憂嗟又經時。恨不如巢燕自由歸。",
+              "exampleSimp": "因将宝玩献诚。虽脱霜戈。石室囚系。忧嗟又经时。恨不如巢燕自由归。",
+              "pattern": "○○●●●○　○●○○　●●○<font color=\"#3333FF\">●</font>協○○●○<font color=\"#FF6600\">○</font>　●●○○●●○<font color=\"#FF6600\">○</font>"
+            },
+            {
+              "example": "殘月朦朧。寒雨蕭蕭。有血都成淚。備嘗險厄返邦畿。冤憤刻肝脾。",
+              "exampleSimp": "残月朦胧。寒雨萧萧。有血都成泪。备尝险厄返邦畿。冤愤刻肝脾。",
+              "pattern": "○●○○　○●○○　●●○○<font color=\"#3333FF\">●</font>協●○●●●○<font color=\"#FF6600\">○</font>　○●●○<font color=\"#FF6600\">○</font>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qingpingdiaoci",
+      "name": "清平调辞",
+      "nameTrad": "清平調辭",
+      "alias": [
+        "清平调"
+      ],
+      "pinyins": [
+        "qingpingdiaoci",
+        "qpdc"
+      ],
+      "page": "a821.html",
+      "blocks": [
+        {
+          "section": "清平调辞",
+          "sectionTrad": "清平調辭",
+          "author": "李白",
+          "authorTrad": "李白",
+          "rows": [
+            {
+              "example": "雲想衣裳花想容。春風拂欄露華濃。若非群玉山頭見。會向瑤台月下逢。",
+              "exampleSimp": "云想衣裳花想容。春风拂栏露华浓。若非群玉山头见。会向瑶台月下逢。",
+              "pattern": "○●○○○●<font color=\"#FF6600\">○</font>　○○●●●○<font color=\"#FF6600\">○</font>　●○○●○○●　○●○○●●<font color=\"#FF6600\">○</font>"
+            }
+          ]
+        },
+        {
+          "section": "清平调辞",
+          "sectionTrad": "清平調辭",
+          "author": "李白",
+          "authorTrad": "李白",
+          "rows": [
+            {
+              "example": "一枝紅豔露凝香。雲雨巫山枉斷腸。借問漢宮誰得似。可憐飛燕倚新妝。",
+              "exampleSimp": "一枝红艳露凝香。云雨巫山枉断肠。借问汉宫谁得似。可怜飞燕倚新妆。",
+              "pattern": "●○○●●○<font color=\"#FF6600\">○</font>　○●○○●●<font color=\"#FF6600\">○</font>　●●●○○●●　●○○●●○<font color=\"#FF6600\">○</font>"
+            }
+          ]
+        },
+        {
+          "section": "清平调辞",
+          "sectionTrad": "清平調辭",
+          "author": "李白",
+          "authorTrad": "李白",
+          "rows": [
+            {
+              "example": "名花傾國兩相歡。常得君王帶笑看。解釋春風無限恨。沈香亭北倚欄杆。",
+              "exampleSimp": "名花倾国两相欢。常得君王带笑看。解释春风无限恨。沉香亭北倚栏杆。",
+              "pattern": "○○○●●○<font color=\"#FF6600\">○</font>　○●○○●●<font color=\"#FF6600\">○</font>　●●○○○●●　○○○●●○<font color=\"#FF6600\">○</font>"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
