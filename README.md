@@ -2,7 +2,7 @@
 
 > 斟酌之间，诗意自成。
 
-本地优先的 AI 诗词创作台：不配置任何 API Key，直接调用本机已登录的 Claude Code / Codex CLI 生成与改写；作品存本地文件，不上传。支持唐诗、宋词、现代诗，32 套主题，每套带「读页 + 分享图」双面貌。
+本地优先的 AI 诗词创作台：不配置任何 API Key，直接调用本机已登录的 Claude Code / Codex CLI 生成与改写；作品存本地文件，不上传。支持唐诗、宋词、现代诗，26 套主题，每套带「读页 + 分享图」双面貌。
 
 ![题壁 · 粉墙主题读页](docs/shot-tibi.png)
 
@@ -19,11 +19,30 @@
 
 ## 主题系统
 
-主题不是换色，是换纸形：每套主题同时决定读页版式与分享图长相，两面同语言、不同像素（DOM CSS 与 SVG 渲染器共吃一份几何合同，98 条 bun 测试钉住）。既有绢素印泥、宋椠刻本、册页题跋等古典纸形，也有云笺/玄璃/霜璃等玻璃材质与液态玻璃实验（WebGL 真折射）。
+主题不是换色，是换纸形：每套主题同时决定读页版式与分享图长相，两面同语言、不同像素（DOM CSS 与 SVG 渲染器共吃一份几何合同，99 条 bun 测试钉住）。既有绢素印泥、宋椠刻本、册页题跋等古典纸形，也有云笺/玄璃/霜璃等玻璃材质与液态玻璃实验（WebGL 真折射）。
 
-| | |
-| --- | --- |
-| ![回文锦](docs/shot-huiwenjin.png) | ![签诗](docs/shot-qianshi.png) |
+## 主题一览
+
+| | | |
+| --- | --- | --- |
+| <img src="docs/themes/01.png" width="260"> | <img src="docs/themes/04.png" width="260"> | <img src="docs/themes/05.png" width="260"> |
+| 01 绢素 · 印泥 | 04 朱丝栏稿纸 | 05 册页题跋 |
+| <img src="docs/themes/06.png" width="260"> | <img src="docs/themes/07.png" width="260"> | <img src="docs/themes/08.png" width="260"> |
+| 06 宋椠刻本 | 07 冬素雪笺 | 08 墨海 · 当代水墨 |
+| <img src="docs/themes/09.png" width="260"> | <img src="docs/themes/10.png" width="260"> | <img src="docs/themes/11.png" width="260"> |
+| 09 此刻 · 数字极简 | 10 山海青绿 | 11 朱拓碑帖 |
+| <img src="docs/themes/13.png" width="260"> | <img src="docs/themes/14.png" width="260"> | <img src="docs/themes/15.png" width="260"> |
+| 13 手札行楷 | 14 诗展海报 | 15 山水画卷 |
+| <img src="docs/themes/16.png" width="260"> | <img src="docs/themes/17.png" width="260"> | <img src="docs/themes/18.png" width="260"> |
+| 16 活字铅块 | 17 曲牌乐谱 | 18 长卷横轴 |
+| <img src="docs/themes/19.png" width="260"> | <img src="docs/themes/20.png" width="260"> | <img src="docs/themes/21.png" width="260"> |
+| 19 今声 · 现代排印 | 20 云笺 · 系统 | 21 玄璃 · 渐进 |
+| <img src="docs/themes/22.png" width="260"> | <img src="docs/themes/26.png" width="260"> | <img src="docs/themes/27.png" width="260"> |
+| 22 霜璃 · 渐进 | 26 团扇 · 扇面 | 27 题壁 · 粉墙 |
+| <img src="docs/themes/28.png" width="260"> | <img src="docs/themes/29.png" width="260"> | <img src="docs/themes/30.png" width="260"> |
+| 28 折扇 · 扇面 | 29 回文锦 · 织锦 | 30 瓷铭 · 青花 |
+| <img src="docs/themes/31.png" width="260"> | <img src="docs/themes/32.png" width="260"> | |
+| 31 签诗 · 诗籤 | 32 液态玻璃 | |
 
 ## 快速开始
 
