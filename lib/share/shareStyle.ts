@@ -756,67 +756,6 @@ function zheBack(g: ShareGeo, th: ThemeDef): string {
   return out;
 }
 
-/* 29 回文锦（横排）：经纬织格＋四角回纹＋锦边（回文真形：织锦回环） */
-function jinBack(g: ShareGeo, th: ThemeDef): string {
-  let out = '';
-  for (let x = 30; x < g.W; x += 46) out += `<line x1="${q(x)}" y1="20" x2="${q(x)}" y2="${q(g.H - 20)}" stroke="${th.ink2}" stroke-opacity="0.07" stroke-width="1"/>`; // 经
-  for (let y = 30; y < g.H; y += 46) out += `<line x1="20" y1="${q(y)}" x2="${q(g.W - 20)}" y2="${q(y)}" stroke="${th.ink2}" stroke-opacity="0.07" stroke-width="1"/>`; // 纬
-  const hui = (x: number, y: number) => {
-    let s = '';
-    for (let k = 0; k < 3; k++) {
-      const o = k * 7;
-      s += `<path d="M ${q(x + o)} ${q(y + o)} h ${q(28 - 2 * o)} v ${q(28 - 2 * o)} h ${q(-(18 - 2 * o))} v ${q(-(12 - 2 * o))}" fill="none" stroke="${th.accent2}" stroke-opacity="0.7" stroke-width="2.5"/>`;
-    }
-    return s;
-  };
-  out += hui(38, 38) + hui(g.W - 66, 38) + hui(38, g.H - 66) + hui(g.W - 66, g.H - 66); // 回纹四角
-  out += `<rect x="20" y="20" width="${q(g.W - 40)}" height="${q(g.H - 40)}" fill="none" stroke="${th.accent}" stroke-opacity="0.45" stroke-width="2"/>`;
-  return out;
-}
-
-/* 30 瓷铭（横排）：开光椭圆＋青花双边＋四角缠枝（瓷铭真形：青花白釉开光题诗） */
-function ciBack(g: ShareGeo, th: ThemeDef): string {
-  const cx = g.W / 2, cy = g.H / 2;
-  let out = `<ellipse cx="${cx}" cy="${q(cy)}" rx="${q(g.W * 0.42)}" ry="${q(g.H * 0.38)}" fill="${th.paper2}" fill-opacity="0.5" stroke="${th.accent}" stroke-opacity="0.5" stroke-width="2"/>`; // 开光
-  out += `<rect x="18" y="18" width="${q(g.W - 36)}" height="${q(g.H - 36)}" fill="none" stroke="${th.accent}" stroke-opacity="0.55" stroke-width="2"/>`;
-  out += `<rect x="28" y="28" width="${q(g.W - 56)}" height="${q(g.H - 56)}" fill="none" stroke="${th.accent}" stroke-opacity="0.3" stroke-width="1"/>`; // 青花双边
-  const vine = (x: number, y: number, sx: number, sy: number) =>
-    `<path d="M ${q(x)} ${q(y)} q ${q(sx * 30)} ${q(-sy * 26)} ${q(sx * 62)} ${q(-sy * 6)} q ${q(sx * 30)} ${q(sy * 18)} ${q(sx * 8)} ${q(sy * 42)}" fill="none" stroke="${th.accent}" stroke-opacity="0.5" stroke-width="2"/>`;
-  out += vine(46, 66, 1, 1) + vine(g.W - 46, 66, -1, 1) + vine(46, g.H - 66, 1, -1) + vine(g.W - 46, g.H - 66, -1, -1); // 缠枝四角
-  return out;
-}
-
-/* 31 签诗（横排）：签条居中＋签头朱带等第＋朱丝栏两道（诗诗籤真形：籤中藏命判在朱书） */
-function qianBack(g: ShareGeo, th: ThemeDef): string {
-  const sw = 320, sx = g.W / 2 - sw / 2, sy = 36, sh = g.H - 72;
-  let out = `<rect x="${q(sx)}" y="${sy}" width="${sw}" height="${q(sh)}" fill="${th.paper2}" stroke="${th.ink2}" stroke-opacity="0.35" stroke-width="1.5"/>`; // 签条
-  out += `<rect x="${q(sx)}" y="${sy}" width="${sw}" height="48" fill="${th.accent}" fill-opacity="0.8"/>`; // 签头朱带
-  out += `<text x="${g.W / 2}" y="${q(sy + 33)}" text-anchor="middle" font-size="24" fill="${th.paper}" letter-spacing="4">上上签</text>`;
-  out += `<line x1="${q(sx + 44)}" y1="${q(sy + 68)}" x2="${q(sx + 44)}" y2="${q(sy + sh - 26)}" stroke="${th.accent}" stroke-opacity="0.4"/>`; // 朱丝栏
-  out += `<line x1="${q(sx + sw - 44)}" y1="${q(sy + 68)}" x2="${q(sx + sw - 44)}" y2="${q(sy + sh - 26)}" stroke="${th.accent}" stroke-opacity="0.4"/>`;
-  return out;
-}
-
-/* 32 液态玻璃（横排）：液面流光铺底＋玻璃笺浮其上——frost 白面＋rim 双描边高光＋顶光带
-   （SVG 无 backdrop，折射以流带错位＋rim 光代——DOM GlassCard 真折射，两面同语言不同像素） */
-function glassBack(g: ShareGeo, th: ThemeDef): string {
-  // 液面＝高饱和流体壁纸（DOM .liquid-back 同语言）：深靛底＋青/紫/蓝流团——素底显不出折射
-  let out = `<defs><linearGradient id="lgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16265E"/><stop offset="0.5" stop-color="#1E3F8F"/><stop offset="1" stop-color="#233A8E"/></linearGradient></defs>`;
-  out += `<rect width="${g.W}" height="${g.H}" fill="url(#lgA)"/>`;
-  out += `<ellipse cx="${q(g.W * 0.16)}" cy="${q(g.H * 0.22)}" rx="${q(g.W * 0.36)}" ry="${q(g.H * 0.34)}" fill="#2ED3E0" fill-opacity="0.55"/>`;
-  out += `<ellipse cx="${q(g.W * 0.86)}" cy="${q(g.H * 0.28)}" rx="${q(g.W * 0.32)}" ry="${q(g.H * 0.3)}" fill="#8A6BF0" fill-opacity="0.5"/>`;
-  out += `<ellipse cx="${q(g.W * 0.7)}" cy="${q(g.H * 0.92)}" rx="${q(g.W * 0.42)}" ry="${q(g.H * 0.34)}" fill="#2B7FE0" fill-opacity="0.55"/>`;
-  out += `<ellipse cx="${q(g.W * 0.24)}" cy="${q(g.H * 0.88)}" rx="${q(g.W * 0.3)}" ry="${q(g.H * 0.26)}" fill="#14C8C8" fill-opacity="0.5"/>`;
-  // 玻璃笺：低 tint 清玻璃＋透镜 rim——白外光＋青/紫错位细线（色散彩虹边）＋顶光带
-  const rx = 70, ry = 56;
-  out += `<rect x="${rx}" y="${ry}" width="${q(g.W - 2 * rx)}" height="${q(g.H - 2 * ry)}" rx="28" fill="#FFFFFF" fill-opacity="0.55"/>`;
-  out += `<rect x="${rx}" y="${ry}" width="${q(g.W - 2 * rx)}" height="${q(g.H - 2 * ry)}" rx="28" fill="none" stroke="#FFFFFF" stroke-opacity="0.95" stroke-width="2.4"/>`; // rim 外光
-  out += `<rect x="${rx - 1.5}" y="${ry - 1.5}" width="${q(g.W - 2 * rx + 3)}" height="${q(g.H - 2 * ry + 3)}" rx="29" fill="none" stroke="#2ED3E0" stroke-opacity="0.5" stroke-width="1"/>`; // 色散青
-  out += `<rect x="${rx + 1.5}" y="${ry + 1.5}" width="${q(g.W - 2 * rx - 3)}" height="${q(g.H - 2 * ry - 3)}" rx="27" fill="none" stroke="#8A6BF0" stroke-opacity="0.45" stroke-width="1"/>`; // 色散紫
-  out += `<path d="M ${rx + 26} ${ry + 3} H ${q(g.W * 0.52)}" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="3.5" stroke-linecap="round"/>`; // 顶光带
-  return out;
-}
-
 const DECOR: Record<string, Decor> = {
   '01': { back: silkBack, marks: suMark },
   // 04 竖排朱丝栏钞本形（定稿）：朱红竖界行＋红框双线（frame box＋boxInnerMark）＋题入首栏同格＋字满栏
@@ -863,10 +802,6 @@ const DECOR: Record<string, Decor> = {
   // 新题五案 demo：27 题壁（大字剥蚀）/28 折扇（弧带扇骨）/29 回文锦（织格回纹）/30 瓷铭（开光缠枝）/31 签诗（签条朱带）
   '27': { back: biBack, lineSize: 88, lineSpacing: 10, lineStep: 128, titleSize: 104 },
   '28': { back: zheBack, lineSize: 40, lineSpacing: 6, lineStep: 76, titleSize: 52 },
-  '29': { back: jinBack, lineSize: 44, lineSpacing: 6, lineStep: 84, titleSize: 56, titleFont: KAI, poemFont: KAI },
-  '30': { back: ciBack, lineSize: 46, lineSpacing: 6, lineStep: 88, titleSize: 58 },
-  '31': { back: qianBack, lineSize: 38, lineSpacing: 4, lineStep: 66, titleSize: 46 },
-  '32': { back: glassBack }, // 液态玻璃：液面流光＋玻璃笺（默认行档）
 };
 
 /** 拼出完整风格：基础画法 + 主题性格（未列出的主题＝素面衬线） */

@@ -1153,15 +1153,3 @@ describe('两面词汇缺口收形（1.1 缺口列单 G1–G4：CSS 面签名记
   });
 });
 
-describe('32 液态玻璃＝液面流光＋玻璃笺（DOM GlassCard 同语言）', () => {
-  it('液底渐变＋frost 面＋rim 双描边＋顶光带，题行在图上', () => {
-    const img = shareSvg(poem, t('32'));
-    expect(img.svg).toContain('id="lgA"');          // 液面渐变
-    expect(img.svg).toContain('fill-opacity="0.55"'); // 清玻璃面
-    expect(img.svg).toContain('stroke-opacity="0.95"'); // rim 外光
-    expect(img.svg).toContain('stroke-opacity="0.45"'); // 色散紫
-    expect(img.svg).toContain('stroke-opacity="0.8"'); // 顶光带
-    expect(img.svg).toContain('围炉夜话');
-    expect(img.svg).toContain('大雪围炉酒暖时');
-  });
-});

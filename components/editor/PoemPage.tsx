@@ -18,7 +18,6 @@ import FrameShell from './FrameShell';
 import KaiStack from './KaiStack';
 import InkSeaLayer from './InkSeaLayer';
 import HuajuanPoem from './HuajuanPoem';
-import GlassCard from '@/components/liquid-glass/glass-card';
 
 export default function PoemPage({
   title, formLabel, lines, free, streaming, drafts, idx, onSelect, onStep, themeId, checkLines, cipaiId,
@@ -241,21 +240,6 @@ export default function PoemPage({
       </FrameShell>
     </>
   );
-  // 32 液态玻璃：题行落玻璃笺上（GlassCard 真折射引擎＝components/liquid-glass，MIT），
-  // 液面流光铺底随卡弯曲（折射感真渲）；分享 glassBack 同语言不同像素
-  if (theme.id === '32') {
-    return (
-      <div className="animate-poem-in poem-page">
-        <div className="liquid-back" aria-hidden />
-        <GlassCard
-          className="liquid-card"
-          blur={3}
-          tint={0.55}
-          optics={{ dispersion: 0.6, light: 0.5, cursorLight: true, bendDepth: 0.9, refraction: 1.2 }}
-        >{body}</GlassCard>
-      </div>
-    );
-  }
   return (
     <div className="animate-poem-in poem-page">
       {body}

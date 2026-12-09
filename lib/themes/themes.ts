@@ -46,10 +46,6 @@ export const THEMES: ThemeDef[] = [
   { id: '26', name: '团扇 · 扇面', paper: '#EDE6D2', paper2: '#E2D8BE', ink: '#241C12', ink2: '#6B5B42', accent: '#8A2B2B', accent2: '#A8864A', line: '#CBBB96', bad: '#A63A2E', dir: 'h', frame: false, note: '团扇合欢，曲栏随形' },
   { id: '27', name: '题壁 · 粉墙', paper: '#E9E2D2', paper2: '#DFD6C2', ink: '#2A241A', ink2: '#7A6E58', accent: '#A6311F', accent2: '#8A7A5E', line: '#C9BCA0', bad: '#A63A2E', dir: 'h', frame: false, note: '粉壁留题，字挟风霜' },
   { id: '28', name: '折扇 · 扇面', paper: '#F1EADA', paper2: '#E5DCC6', ink: '#2B2418', ink2: '#7A6B52', accent: '#8A2B2B', accent2: '#B08A4A', line: '#D2C09C', bad: '#A63A2E', dir: 'h', frame: false, note: '摺扇生风，九格成章' },
-  { id: '29', name: '回文锦 · 织锦', paper: '#7A2030', paper2: '#8E2A3C', ink: '#F2DDB2', ink2: '#E2C58E', accent: '#D9A05A', accent2: '#C9A55C', line: '#A85560', bad: '#5A1018', dir: 'h', frame: false, note: '锦字回环，织以成诗' },
-  { id: '30', name: '瓷铭 · 青花', paper: '#EFF2F0', paper2: '#E2E9E8', ink: '#2B4A7A', ink2: '#5A7AA0', accent: '#2B4A7A', accent2: '#7A9ABF', line: '#B8C8D2', bad: '#A63A2E', dir: 'h', frame: false, note: '青花白釉，瓷上题诗' },
-  { id: '31', name: '签诗 · 诗籤', paper: '#E8DCC0', paper2: '#DCCDA8', ink: '#3A2E1C', ink2: '#7A6848', accent: '#B4382E', accent2: '#A8864A', line: '#C4B28E', bad: '#A63A2E', dir: 'h', frame: false, note: '籤中藏命，判在朱书' },
-  { id: '32', name: '液态玻璃', paper: '#E9EEF4', paper2: '#F5F9FC', ink: '#1C2430', ink2: '#5A6B7E', accent: '#2B7FE0', accent2: '#7FB4E8', line: '#C3D2E2', bad: '#C2371F', dir: 'h', frame: false, note: '液面流光，玻璃为笺' },
 ];
 
 export const DEFAULT_THEME = '01';
